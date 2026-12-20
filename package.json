@@ -1,0 +1,16 @@
+{
+  "name": "natsuki-five-bot-manager",
+  "version": "1.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node --max-old-space-size=112 --max-semi-space-size=2 manager.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.6.1",
+    "openai": "^7.23.0"
+  }
+}

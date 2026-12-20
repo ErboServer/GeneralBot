@@ -1,0 +1,350 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn, spawnSync } = require('node:child_process');
+const crypto = require('node:crypto');
+const { createInterface } = require('node:readline');
+
+const ROOT = __dirname;
+const AI_DIR = path.join(ROOT, 'NatsukiAI');
+const PYTHON_PACKAGES_DIR = path.join(ROOT, 'python-packages');
+const PYTHON = process.platform === 'win32'
+  ? (process.env.PYTHON_EXECUTABLE || path.join(ROOT, '.venv', 'Scripts', 'python.exe'))
+  : (process.env.PYTHON_EXECUTABLE || detectPythonExecutable());
+const NODE_DEPENDENCIES = ['discord.js', 'dotenv', 'openai'];
+const MANAGED_ENV_KEYS = new Set([
+  'TOKEN1',
+  'TOKEN2',
+  'TOKEN3',
+  'DISCORD_TOKEN',
+  'STATUS_DISCORD_TOKEN',
+  'CLIENT_ID',
+  'GUILD_ID',
+  'GROQ_API_KEY',
+  'GROQ_MODEL',
+  'GROQ_RETRIES',
+  'GROQ_MAX_TOKENS',
+  'GROQ_MAX_TOKENS_CAP',
+  'GROQ_REASONING_EFFORT',
+  'AI_USER_COOLDOWN_MS',
+  'AI_MAX_CONCURRENT',
+  'AI_REQUEST_TIMEOUT_MS',
+  'WEB_SEARCH_TIMEOUT_MS',
+  'WEB_SEARCH_LIMIT',
+  'MEMORY_MAX_PER_GUILD',
+  'MEMORY_MAX_TEXT_LENGTH',
+  'MEMORY_IMPORT_MAX_BYTES',
+  'CHANNEL_ID',
+  'MESSAGE_ID'
+]);
+
+const children = new Map();
+let statusRuntime = null;
+let aiRuntime = null;
+let shuttingDown = false;
+let shutdownTimer = null;
+let exitCode = 0;
+
+function log(message) {
+  console.log(`[Manager] ${message}`);
+}
+
+function forwardOutput(name, stream, method) {
+  const lines = createInterface({ input: stream });
+  lines.on('line', line => method(`[${name}] ${line}`));
+}
+
+function detectPythonExecutable() {
+  const candidates = ['python3', 'python'];
+  for (const candidate of candidates) {
+    const result = spawnSync(candidate, ['--version'], { encoding: 'utf8', windowsHide: true });
+    if (!result.error && result.status === 0) return candidate;
+  }
+  return candidates[0];
+}
+
+function fileHash(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+function runInstallStep(label, command, args, cwd, env = process.env) {
+  return new Promise((resolve, reject) => {
+    log(`${label} をインストールしています...`);
+    const child = spawn(command, args, {
+      cwd,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+      shell: process.platform === 'win32'
+    });
+
+    forwardOutput(label, child.stdout, log);
+    forwardOutput(label, child.stderr, message => console.error(`[Manager] ${message}`));
+
+    child.once('error', error => reject(new Error(`${label} を実行できません: ${error.message}`)));
+    child.once('close', code => {
+      if (code === 0) {
+        log(`${label} のインストールが完了しました。`);
+        resolve();
+      } else {
+        reject(new Error(`${label} のインストールに失敗しました (exit=${code ?? 'null'})`));
+      }
+    });
+  });
+}
+
+function hasNodeDependencies() {
+  return NODE_DEPENDENCIES.every(dependency => {
+    try {
+      require.resolve(dependency, { paths: [ROOT] });
+      return true;
+    } catch {
+      return false;
+    }
+  });
+}
+
+async function ensureNodeDependencies() {
+  const packagePath = path.join(ROOT, 'package.json');
+  if (!fs.existsSync(packagePath)) throw new Error(`package.json が見つかりません: ${packagePath}`);
+
+  const packageHash = fileHash(packagePath);
+  const markerPath = path.join(ROOT, '.natsuki-dependencies.sha256');
+  if (hasNodeDependencies()) {
+    if (!fs.existsSync(markerPath) || fs.readFileSync(markerPath, 'utf8').trim() !== packageHash) {
+      fs.writeFileSync(markerPath, `${packageHash}\n`);
+    }
+    log('Node.js依存関係は準備済みです。');
+    return;
+  }
+
+  const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  await runInstallStep(
+    '共有Node.js依存関係',
+    npmCommand,
+    ['install', '--prefix', ROOT, '--omit=dev', '--no-audit', '--no-fund'],
+    ROOT,
+    { ...process.env, npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' }
+  );
+
+  if (!hasNodeDependencies()) {
+    throw new Error('Node.js依存関係を確認できません。npm install の結果を確認してください。');
+  }
+  fs.writeFileSync(markerPath, `${packageHash}\n`);
+}
+
+function hasPythonDependencies() {
+  const env = { ...process.env };
+  if (process.platform !== 'win32') {
+    env.PYTHONPATH = [PYTHON_PACKAGES_DIR, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter);
+  }
+  const result = spawnSync(PYTHON, ['-c', 'import discord, dotenv'], {
+    encoding: 'utf8',
+    windowsHide: true,
+    env
+  });
+  return !result.error && result.status === 0;
+}
+
+async function ensurePythonDependencies() {
+  const requirementsPath = path.join(ROOT, 'requirements.txt');
+  if (!fs.existsSync(requirementsPath)) throw new Error(`requirements.txt が見つかりません: ${requirementsPath}`);
+
+  const requirementsHash = fileHash(requirementsPath);
+  const markerPath = path.join(PYTHON_PACKAGES_DIR, '.natsuki-requirements.sha256');
+  if (hasPythonDependencies()) {
+    fs.mkdirSync(PYTHON_PACKAGES_DIR, { recursive: true });
+    if (!fs.existsSync(markerPath) || fs.readFileSync(markerPath, 'utf8').trim() !== requirementsHash) {
+      fs.writeFileSync(markerPath, `${requirementsHash}\n`);
+    }
+    log('NatsukiGeneral のPython依存関係は準備済みです。');
+    return;
+  }
+
+  const pipCheck = spawnSync(PYTHON, ['-m', 'pip', '--version'], { encoding: 'utf8', windowsHide: true });
+  if (pipCheck.error || pipCheck.status !== 0) {
+    log('Python pip が見つからないため ensurepip を試します。');
+    const ensurePip = spawnSync(PYTHON, ['-m', 'ensurepip', '--upgrade'], { encoding: 'utf8', windowsHide: true });
+    if (ensurePip.error || ensurePip.status !== 0) {
+      const detail = ensurePip.stderr || ensurePip.stdout || ensurePip.error?.message || 'ensurepip failed';
+      throw new Error(`Python pip を利用できません。ホスティング環境に pip を含むPythonを用意してください: ${String(detail).trim()}`);
+    }
+  }
+
+  fs.mkdirSync(PYTHON_PACKAGES_DIR, { recursive: true });
+  const pythonInstallArgs = [
+    '-m', 'pip', 'install',
+    '--disable-pip-version-check',
+    '--no-warn-script-location',
+    '--upgrade'
+  ];
+  if (process.platform !== 'win32') pythonInstallArgs.push('--target', PYTHON_PACKAGES_DIR);
+  pythonInstallArgs.push('-r', requirementsPath);
+
+  await runInstallStep(
+    'NatsukiGeneral のPython依存関係',
+    PYTHON,
+    pythonInstallArgs,
+    ROOT,
+    { ...process.env, PIP_DISABLE_PIP_VERSION_CHECK: '1' }
+  );
+
+  if (!hasPythonDependencies()) {
+    throw new Error('Python依存関係のインストール後も discord / dotenv を確認できません。');
+  }
+  fs.writeFileSync(markerPath, `${requirementsHash}\n`);
+}
+
+async function ensureDependencies() {
+  log('依存関係を確認します。');
+  await ensureNodeDependencies();
+  await ensurePythonDependencies();
+  log('すべての依存関係が準備できました。');
+}
+
+function createGeneralEnv() {
+  const env = { ...process.env };
+  for (const key of MANAGED_ENV_KEYS) delete env[key];
+  for (const key of ['TOKEN1', 'TOKEN2', 'TOKEN3']) {
+    if (process.env[key] !== undefined) env[key] = process.env[key];
+  }
+  if (process.platform !== 'win32') {
+    env.PYTHONPATH = [PYTHON_PACKAGES_DIR, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter);
+  }
+  return env;
+}
+
+function launchGeneral() {
+  const child = spawn(PYTHON, ['-u', 'status.py'], {
+    cwd: ROOT,
+    env: createGeneralEnv(),
+    stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true
+  });
+
+  children.set('NatsukiGeneral (TOKEN1-3)', child);
+  forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stdout, log);
+  forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stderr, message => console.error(`[Manager] ${message}`));
+
+  child.once('error', error => {
+    log(`NatsukiGeneral の起動に失敗しました: ${error.message}`);
+    exitCode = 1;
+    shutdown('NatsukiGeneral startup error');
+  });
+
+  child.once('close', (code, signal) => {
+    children.delete('NatsukiGeneral (TOKEN1-3)');
+    log(`NatsukiGeneral (TOKEN1-3) 終了 (code=${code ?? 'null'}, signal=${signal ?? 'none'})`);
+    if (!shuttingDown) {
+      exitCode = code && code !== 0 ? code : 1;
+      shutdown('NatsukiGeneral process ended');
+    } else if (children.size === 0) {
+      finishShutdown();
+    }
+  });
+
+  log(`NatsukiGeneral (TOKEN1-3) を起動しました (PID: ${child.pid ?? '起動待ち'})`);
+}
+
+function finishShutdown() {
+  if (shutdownTimer) {
+    clearTimeout(shutdownTimer);
+    shutdownTimer = null;
+  }
+  log('すべてのBOTが終了しました。');
+  process.exit(exitCode);
+}
+
+function shutdown(reason) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  log(`停止処理を開始します (${reason})`);
+
+  if (statusRuntime) {
+    try {
+      statusRuntime.stop(reason);
+    } catch (error) {
+      log(`NatsukiServerStatus の停止に失敗しました: ${error.message}`);
+    }
+    statusRuntime = null;
+  }
+
+  if (aiRuntime) {
+    try {
+      aiRuntime.stop(reason);
+    } catch (error) {
+      log(`NatsukiAI の停止に失敗しました: ${error.message}`);
+    }
+    aiRuntime = null;
+  }
+
+  for (const [name, child] of children) {
+    if (child.exitCode === null && !child.killed) {
+      log(`${name} に終了シグナルを送信します。`);
+      try {
+        child.kill('SIGINT');
+      } catch (error) {
+        log(`${name} の終了シグナル送信に失敗しました: ${error.message}`);
+      }
+    }
+  }
+
+  if (children.size === 0) {
+    finishShutdown();
+    return;
+  }
+
+  shutdownTimer = setTimeout(() => {
+    for (const [name, child] of children) {
+      if (child.exitCode === null) {
+        log(`${name} が終了しないため強制終了します。`);
+        try {
+          child.kill('SIGTERM');
+        } catch {}
+      }
+    }
+    setTimeout(() => {
+      if (children.size > 0) process.exit(1);
+    }, 3000).unref();
+  }, 10000);
+  shutdownTimer.unref();
+}
+
+async function bootstrapAndLaunch() {
+  try {
+    await ensureDependencies();
+    if (shuttingDown) return;
+
+    launchGeneral();
+
+    const { startServerStatus } = require('./NatsukiServerStatus/serverstatus.js');
+    statusRuntime = startServerStatus({
+      token: process.env.STATUS_DISCORD_TOKEN,
+      channelId: process.env.CHANNEL_ID,
+      messageId: process.env.MESSAGE_ID
+    });
+
+    const { startAiBot } = require('./NatsukiAI/index.js');
+    aiRuntime = await startAiBot();
+
+    log('5つのBOTを起動しました。');
+    log('Node.jsはNatsukiAIとNatsukiServerStatusで共有しています。');
+    log('HTTPサーバーは使用していません。停止するにはホスティングサービスの停止操作を使用してください。');
+  } catch (error) {
+    log(`起動に失敗しました: ${error.stack || error.message}`);
+    exitCode = 1;
+    shutdown('startup failure');
+  }
+}
+
+process.once('SIGINT', () => shutdown('SIGINT'));
+process.once('SIGTERM', () => shutdown('SIGTERM'));
+process.on('unhandledRejection', error => {
+  console.error('[Manager] 未処理のPromise拒否:', error);
+});
+process.on('uncaughtException', error => {
+  console.error('[Manager] 未処理の例外:', error);
+  exitCode = 1;
+  shutdown('uncaughtException');
+});
+
+bootstrapAndLaunch();

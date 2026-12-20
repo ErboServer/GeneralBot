@@ -1,0 +1,11 @@
+.env
+.venv/
+node_modules/
+.natsuki-dependencies.sha256
+__pycache__/
+*.py[cod]
+NatsukiAI/.env
+NatsukiAI/node_modules/
+NatsukiServerStatus/.env
+NatsukiServerStatus/node_modules/
+python-packages/

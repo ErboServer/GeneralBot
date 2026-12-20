@@ -1,0 +1,1585 @@
+{
+  "guilds": {
+    "1529021942072344727": [],
+    "1377205357054529568": [
+      {
+        "id": "mrxf9ffkd7ep4t",
+        "text": "このサーバーの説明",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.136Z"
+      },
+      {
+        "id": "mrxf9fuki984fq",
+        "text": "PVPや戦争でバチバチに争いたい?平和にほのぼの暮らしたい?文明を発達させたい？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.676Z"
+      },
+      {
+        "id": "mrxf9fvtotpdfs",
+        "text": "そんな方々に全部合うサーバー「キノキノ鯖」",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.721Z"
+      },
+      {
+        "id": "mrxf9fy06uxpjz",
+        "text": "全員大歓迎！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.800Z"
+      },
+      {
+        "id": "mrxf9g00eetzkm",
+        "text": "サーバーには温かい人が沢山います！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.872Z"
+      },
+      {
+        "id": "mrxf9g23otp8bs",
+        "text": "活動時間帯はほとんど活動しています！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:31.947Z"
+      },
+      {
+        "id": "mrxf9g40p6s4y4",
+        "text": "「キノキノ鯖」の要素を取り上げると、",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.016Z"
+      },
+      {
+        "id": "mrxf9g67php6rq",
+        "text": "建国要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.095Z"
+      },
+      {
+        "id": "mrxf9g8axe8nj6",
+        "text": "銃",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.170Z"
+      },
+      {
+        "id": "mrxf9gbhxpyk0u",
+        "text": "工業要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.285Z"
+      },
+      {
+        "id": "mrxf9gd9j548es",
+        "text": "料理など、様々な要素があります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.349Z"
+      },
+      {
+        "id": "mrxf9gear50cuq",
+        "text": "自然要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.386Z"
+      },
+      {
+        "id": "mrxf9gffewv1z3",
+        "text": "始まりは火打石から、この過酷な環境をどう乗り越えるかです",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.427Z"
+      },
+      {
+        "id": "mrxf9ggkq6ti5q",
+        "text": "動物が様々なバイオームに出現したり",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.468Z"
+      },
+      {
+        "id": "mrxf9ghl5vm0ih",
+        "text": "植物が周りに生えていることがあります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.505Z"
+      },
+      {
+        "id": "mrxf9giiihqtju",
+        "text": "そこから採れる食材を使って料理をすることだってできます！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.538Z"
+      },
+      {
+        "id": "mrxf9gjjyot8p3",
+        "text": "建国要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.575Z"
+      },
+      {
+        "id": "mrxf9gko1k2ega",
+        "text": "文明レベルがあります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.616Z"
+      },
+      {
+        "id": "mrxf9glp5mrfcl",
+        "text": "そして、文明レベルによって",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.653Z"
+      },
+      {
+        "id": "mrxf9gmu6cs4mk",
+        "text": "使える武器や機械、機能の変化があります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.694Z"
+      },
+      {
+        "id": "mrxf9gnwunj6my",
+        "text": "最初は火打石から始まり、火打石の道具を用いて銅を採掘し、銅を利用する",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.732Z"
+      },
+      {
+        "id": "mrxf9gozl41ngh",
+        "text": "鉄から太刀を作り、打ち刀、脇差と変化していく、木造の畳や行灯から現代の石材に変わっていく。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.771Z"
+      },
+      {
+        "id": "mrxf9gpzm9tjt3",
+        "text": "国の仕組みも整えられ、独自通貨や鉄道が使えるようになる",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.807Z"
+      },
+      {
+        "id": "mrxf9gr5xn9pq7",
+        "text": "工業も発達し、軽工業から重工業へ変わっていく",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.849Z"
+      },
+      {
+        "id": "mrxf9gs8ynfi3z",
+        "text": "このような文明にまつわる機能が、このサーバーにはたくさんあります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.888Z"
+      },
+      {
+        "id": "mrxf9gtb9u52bv",
+        "text": "わからないことがあったら、いつでも聞いてください",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.927Z"
+      },
+      {
+        "id": "mrxf9guhkjoj8m",
+        "text": "始まりから平和主義もあり、ほのぼの暮らしたい人にも向いています!",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:32.969Z"
+      },
+      {
+        "id": "mrxf9gvh878dc2",
+        "text": "工業要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.005Z"
+      },
+      {
+        "id": "mrxf9gwek6h0qj",
+        "text": "金属を圧縮したりする",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.038Z"
+      },
+      {
+        "id": "mrxf9gxh60xy8i",
+        "text": "金属加工",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.077Z"
+      },
+      {
+        "id": "mrxf9gykylg4rs",
+        "text": "ゴムを作る",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.116Z"
+      },
+      {
+        "id": "mrxf9gzpncpx00",
+        "text": "製糸",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.157Z"
+      },
+      {
+        "id": "mrxf9h0p88t14t",
+        "text": "不要物をリサイクルする",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.193Z"
+      },
+      {
+        "id": "mrxf9h1uoymjdr",
+        "text": "リサイクル",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.234Z"
+      },
+      {
+        "id": "mrxf9h2v225iw9",
+        "text": "料理機械など、たくさんの機械があります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.271Z"
+      },
+      {
+        "id": "mrxf9h3tdb7uv2",
+        "text": "そこから作る布から、軍服だって作れます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.305Z"
+      },
+      {
+        "id": "mrxf9h4qe57n65",
+        "text": "重火器・兵器",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.338Z"
+      },
+      {
+        "id": "mrxf9h5uvgs3lh",
+        "text": "兵器の偵察機や爆撃機、ミサイル",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.378Z"
+      },
+      {
+        "id": "mrxf9h77s4qnn3",
+        "text": "他にアサルトやロケットランチャーなどの銃火器があります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.427Z"
+      },
+      {
+        "id": "mrxf9h8d7ernrq",
+        "text": "文明レベルによって、ミサイルや魚雷、爆撃機が作れます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.469Z"
+      },
+      {
+        "id": "mrxf9h9de7yf9e",
+        "text": "便利なホーム機能",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.505Z"
+      },
+      {
+        "id": "mrxf9haff152g3",
+        "text": "冒険の途中でもう一度行きたい所があった時に役立ちます！数は続々追加！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.543Z"
+      },
+      {
+        "id": "mrxf9hbjdds8at",
+        "text": "そして、これらのアドオンとも相まってサバイバルがより一層楽しめるようになっています。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.583Z"
+      },
+      {
+        "id": "mrxf9hcm8ns9ya",
+        "text": "トライアルチャンバーやエンドにめぐって冒険するのもあり",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.622Z"
+      },
+      {
+        "id": "mrxf9hdox71v5h",
+        "text": "はたまた鉄道や都市を目指して作り上げるのもあり",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.660Z"
+      },
+      {
+        "id": "mrxf9heo7gj5hz",
+        "text": "兵器開発をし戦争をするのもあり",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.696Z"
+      },
+      {
+        "id": "mrxf9hfuf99tmn",
+        "text": "このサーバーでは、自分がしたいことを全力でできます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.738Z"
+      },
+      {
+        "id": "mrxf9hgsqgkls4",
+        "text": "Discord サーバー",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.772Z"
+      },
+      {
+        "id": "mrxf9hhp67fu7e",
+        "text": "便利な情報や最新情報が受け取れます！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.805Z"
+      },
+      {
+        "id": "mrxf9hj0dxvd6t",
+        "text": "雑談もあります！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.852Z"
+      },
+      {
+        "id": "mrxf9hk687q5ka",
+        "text": "Natsuki Community Server(https://discord.erbominecraft.com)",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.894Z"
+      },
+      {
+        "id": "mrxf9hl5bslluw",
+        "text": "サーバーの入り方",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.929Z"
+      },
+      {
+        "id": "mrxf9hmkf29cmz",
+        "text": "1ゲーマータグを検索の場所で「Kidakunn」と入力",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:33.980Z"
+      },
+      {
+        "id": "mrxf9hnln7uzbo",
+        "text": "2.追加",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:34.017Z"
+      },
+      {
+        "id": "mrxf9hooif7uay",
+        "text": "3.1分ほど待つと、フレンドが追加されるので、フレンド欄の参加と言うボタンからロビーサーバーに参加ください",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:34.056Z"
+      },
+      {
+        "id": "mrxf9hpqjmnh2h",
+        "text": "ロビーサーバーから「キノキノ鯖」と言う名前のNPCをクリックして参加します",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:34.094Z"
+      },
+      {
+        "id": "mrxf9hqrv6x262",
+        "text": "あなた方の参加を心からお待ちしております！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:34.131Z"
+      },
+      {
+        "id": "mrxf9hrwsx30i4",
+        "text": "参加して頂けるととても嬉しいです！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:22:34.172Z"
+      },
+      {
+        "id": "mrxfder5x0vwmh",
+        "text": "このサーバーの名前は「Natsuki Community Server」である。このコミュニティの運営は <@1333368807414300753> 、 <@1235571174298357863> 、 <@1424730258241880155> である。オーナーは <@1424730258241880155> である。このチームで運営しているのが旧エルボのキノキノ鯖である。詳しくは他のメモリーを参照。",
+        "tags": [
+          "このDiscordサーバーについて"
+        ],
+        "source": "manual",
+        "createdAt": "2026-07-23T11:25:36.881Z"
+      },
+      {
+        "id": "mrxfos912y6s9h",
+        "text": "# Owner",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:27.589Z"
+      },
+      {
+        "id": "mrxfosppoi7q97",
+        "text": "<@&1454428641021661244>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.189Z"
+      },
+      {
+        "id": "mrxfosruazxpjj",
+        "text": "<@1424730258241880155>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.266Z"
+      },
+      {
+        "id": "mrxfostvidwydm",
+        "text": "主にディスコードやマイクラ関連の管理をする方です",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.339Z"
+      },
+      {
+        "id": "mrxfosvlphrheu",
+        "text": "# Admin",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.401Z"
+      },
+      {
+        "id": "mrxfosxcmt2bou",
+        "text": "<@&1377206788298117161>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.464Z"
+      },
+      {
+        "id": "mrxfosz2ndfuam",
+        "text": "<@1235571174298357863>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.526Z"
+      },
+      {
+        "id": "mrxfot0pkz6h6j",
+        "text": "<@1333368807414300753>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.585Z"
+      },
+      {
+        "id": "mrxfot2xhxhtlj",
+        "text": "<@1235597237552152669>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.665Z"
+      },
+      {
+        "id": "mrxfot4zznviw8",
+        "text": "<@1265155116714168396>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.739Z"
+      },
+      {
+        "id": "mrxfot75apjx4v",
+        "text": "<@1371412324447162379>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.817Z"
+      },
+      {
+        "id": "mrxfot85ky4qkb",
+        "text": "主にディスコード関連の管理をします",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.853Z"
+      },
+      {
+        "id": "mrxfot91qwblay",
+        "text": "# Moderater",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.885Z"
+      },
+      {
+        "id": "mrxfota5t4ozhf",
+        "text": "<@&1453537255636340777>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.925Z"
+      },
+      {
+        "id": "mrxfotaxniuj8a",
+        "text": "<@1439789851749908520>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.953Z"
+      },
+      {
+        "id": "mrxfotbkr7nnxb",
+        "text": "<@1396421162140962918>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:28.976Z"
+      },
+      {
+        "id": "mrxfotcgzx8ywd",
+        "text": "<@1307560006601805911>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.008Z"
+      },
+      {
+        "id": "mrxfotd2pg19pa",
+        "text": "<@1324683844926046280>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.030Z"
+      },
+      {
+        "id": "mrxfotdxbev873",
+        "text": "主にディスコードやマイクラ関連の管理をする方です",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.061Z"
+      },
+      {
+        "id": "mrxfoterm1f5uz",
+        "text": "# Developer",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.091Z"
+      },
+      {
+        "id": "mrxfotflzgwjxc",
+        "text": "<@&1454080571805274226>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.121Z"
+      },
+      {
+        "id": "mrxfotgaojts9y",
+        "text": "<@1333368807414300753>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.146Z"
+      },
+      {
+        "id": "mrxfoth3dbpc08",
+        "text": "<@1235571174298357863>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.175Z"
+      },
+      {
+        "id": "mrxfothp8epuum",
+        "text": "ボット開発などを行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.197Z"
+      },
+      {
+        "id": "mrxfotij06lhx6",
+        "text": "# Produce",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.227Z"
+      },
+      {
+        "id": "mrxfotj8xrr1gf",
+        "text": "<@&1454080047903150110>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.252Z"
+      },
+      {
+        "id": "mrxfotko859l15",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.304Z"
+      },
+      {
+        "id": "mrxfotlw5195xe",
+        "text": "アドオン開発などを行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.348Z"
+      },
+      {
+        "id": "mrxfotmo6ocdyj",
+        "text": "# Builder",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.376Z"
+      },
+      {
+        "id": "mrxfotng7ldzny",
+        "text": "<@&1470411699558285496>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.404Z"
+      },
+      {
+        "id": "mrxfoto7rlp7ai",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.431Z"
+      },
+      {
+        "id": "mrxfotp0q0lgwp",
+        "text": "建築などを行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.460Z"
+      },
+      {
+        "id": "mrxfotprou12l8",
+        "text": "# designer",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.487Z"
+      },
+      {
+        "id": "mrxfotqk7feqxe",
+        "text": "<@&1454349655684153427>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.516Z"
+      },
+      {
+        "id": "mrxfotrb0477n5",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.543Z"
+      },
+      {
+        "id": "mrxfots49z8wm1",
+        "text": "画像や動画作成を行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.572Z"
+      },
+      {
+        "id": "mrxfotsu89an9g",
+        "text": "# Guide",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.598Z"
+      },
+      {
+        "id": "mrxfottoz61mx3",
+        "text": "<@&1453537862942330952>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.628Z"
+      },
+      {
+        "id": "mrxfotue0j1yls",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.654Z"
+      },
+      {
+        "id": "mrxfotv8uemp2u",
+        "text": "参加者の案内、参加者の管理などを行います。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.684Z"
+      },
+      {
+        "id": "mrxfotw9ns4jpp",
+        "text": "他にStaffと違い招待も作成できます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.721Z"
+      },
+      {
+        "id": "mrxfotx3wjvk2z",
+        "text": "# Helper",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.751Z"
+      },
+      {
+        "id": "mrxfoty4ut1h8e",
+        "text": "<@&1461522542056706171>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.788Z"
+      },
+      {
+        "id": "mrxfotyyz4qguq",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.818Z"
+      },
+      {
+        "id": "mrxfotzt56dug5",
+        "text": "参加者の案内、ロールの管理、イベントの作成などを行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.849Z"
+      },
+      {
+        "id": "mrxfou0kt7vayn",
+        "text": "# Staff",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.876Z"
+      },
+      {
+        "id": "mrxfou1o43ge4r",
+        "text": "<@&1453538824222146641>",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.916Z"
+      },
+      {
+        "id": "mrxfou2gk64ho4",
+        "text": "不在",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.944Z"
+      },
+      {
+        "id": "mrxfou38cyk7jp",
+        "text": "参加者の案内などを行います",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:29.972Z"
+      },
+      {
+        "id": "mrxfou40dsg90k",
+        "text": "運営には段階があり、不等号で表すとこうなります",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.000Z"
+      },
+      {
+        "id": "mrxfou4rk69gqj",
+        "text": "<@&1453538824222146641> < <@&1461522542056706171>  < <@&1453537862942330952>  : <@&1454349655684153427> :  <@&1470411699558285496>   <",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.027Z"
+      },
+      {
+        "id": "mrxfou5jaostee",
+        "text": "<@&1454080047903150110>  : <@&1454080571805274226>  : <@&1453537255636340777>  <",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.056Z"
+      },
+      {
+        "id": "mrxfou6bf6ae22",
+        "text": "<@&1377206788298117161>( <@&1377206788298117161> はほとんどなることができません )",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.083Z"
+      },
+      {
+        "id": "mrxfou74f5kwy8",
+        "text": "運営は個人希望ではなることはできません",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.112Z"
+      },
+      {
+        "id": "mrxfou86myjsio",
+        "text": "*AdminやOwner**がオファーをします",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:30.150Z"
+      },
+      {
+        "id": "mrxfp0vz3lytc8",
+        "text": "文明発展型サバイバルサーバーのキノキノ鯖では時々暇になってしまいます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.783Z"
+      },
+      {
+        "id": "mrxfp0xjggn1n3",
+        "text": "なので、おすすめの方法を挙げます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.839Z"
+      },
+      {
+        "id": "mrxfp0ypki6w17",
+        "text": "# 1.文明レベル上げ",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.881Z"
+      },
+      {
+        "id": "mrxfp0zeimbdp1",
+        "text": "残っている文明レベルをあげましょう！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.906Z"
+      },
+      {
+        "id": "mrxfp1096wszpp",
+        "text": "# 2.外国交流",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.937Z"
+      },
+      {
+        "id": "mrxfp113a590p0",
+        "text": "たくさんの国でのイベントを主催したり、観光するのもありです",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:38.967Z"
+      },
+      {
+        "id": "mrxfp124rkya69",
+        "text": "# 3.都市開発",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.004Z"
+      },
+      {
+        "id": "mrxfp12tg9d5uf",
+        "text": "都市を作ったりなど、カジュアルなものもありですね！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.029Z"
+      },
+      {
+        "id": "mrxfp13nrua9cv",
+        "text": "# 4.トラップ開発",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.059Z"
+      },
+      {
+        "id": "mrxfp14h0d50qw",
+        "text": "いろいろな研究にもなりますし、なにより効果があると嬉しいですね！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.089Z"
+      },
+      {
+        "id": "mrxfp15isjpbtz",
+        "text": "# 5.PVP",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.126Z"
+      },
+      {
+        "id": "mrxfp16cca8j5k",
+        "text": "コロシアムを作り、戦う",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.156Z"
+      },
+      {
+        "id": "mrxfp17d44h4ts",
+        "text": "それも醍醐味ですね！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.193Z"
+      },
+      {
+        "id": "mrxfp188q9kmhw",
+        "text": "# 6.国際組織の開設",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.224Z"
+      },
+      {
+        "id": "mrxfp1925jyd6h",
+        "text": "国会や機関などを作るのもありですね！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.254Z"
+      },
+      {
+        "id": "mrxfp1a3qi2gex",
+        "text": "# 7.国同士の共同事業",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.291Z"
+      },
+      {
+        "id": "mrxfp1ax094z2t",
+        "text": "国の共同開発を行うのも、楽しさがあっていいのではないでしょうか",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.321Z"
+      },
+      {
+        "id": "mrxfp1bn0kgygu",
+        "text": "# 8.戦争",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.347Z"
+      },
+      {
+        "id": "mrxfp1chob52y8",
+        "text": "戦おう！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:39.377Z"
+      },
+      {
+        "id": "mrxfp7sgr5amtm",
+        "text": "Natsuki Commnityで運営中のサーバーの1つがキノキノ鯖です",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.728Z"
+      },
+      {
+        "id": "mrxfp7tseucivh",
+        "text": "## このサーバーの概要",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.776Z"
+      },
+      {
+        "id": "mrxfp7uivid3l6",
+        "text": "建国と文明、そのほかに工業などを掛け合わせたオーバーワールド式サバイバルサーバーです",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.802Z"
+      },
+      {
+        "id": "mrxfp7vco5ymoa",
+        "text": "## 入り方",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.832Z"
+      },
+      {
+        "id": "mrxfp7w2y1lnfw",
+        "text": "https://discord.com/channels/1377205357054529568/1442464697030021273",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.858Z"
+      },
+      {
+        "id": "mrxfp7wvk2vv89",
+        "text": "## このサーバーの機能について",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.887Z"
+      },
+      {
+        "id": "mrxfp7xmc27nqe",
+        "text": "村を創造することで文明レベルが創られます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.914Z"
+      },
+      {
+        "id": "mrxfp7yfulkeld",
+        "text": "その文明レベルをあげることで文明にまつわるたくさんの機能が解放されます",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.943Z"
+      },
+      {
+        "id": "mrxfp7z681rx44",
+        "text": "*機能については**",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.970Z"
+      },
+      {
+        "id": "mrxfp7zy6thezr",
+        "text": "建国",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:47.998Z"
+      },
+      {
+        "id": "mrxfp80qlpwp1v",
+        "text": "工業",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.026Z"
+      },
+      {
+        "id": "mrxfp81t01oke4",
+        "text": "料理",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.065Z"
+      },
+      {
+        "id": "mrxfp82ozi434u",
+        "text": "動物",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.096Z"
+      },
+      {
+        "id": "mrxfp83h1mo7k1",
+        "text": "自然要素",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.125Z"
+      },
+      {
+        "id": "mrxfp848b2tei8",
+        "text": "などです",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.152Z"
+      },
+      {
+        "id": "mrxfp851c66vj5",
+        "text": "ルールについて",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.181Z"
+      },
+      {
+        "id": "mrxfp85si4a6za",
+        "text": "https://discord.com/channels/1377205357054529568/1451890873213259857/1459120233334702131",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:48.208Z"
+      },
+      {
+        "id": "mrxfpfjb8m4sii",
+        "text": "# よくある質問(FAQ)",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.767Z"
+      },
+      {
+        "id": "mrxfpfkrppg9yv",
+        "text": "Q. このサーバーは何のサーバーですか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.819Z"
+      },
+      {
+        "id": "mrxfpflit7ufrk",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.846Z"
+      },
+      {
+        "id": "mrxfpfm4sp1yl4",
+        "text": "このDiscordサーバーは、Minecraft統合版サーバーの「キノキノ鯖」の公式Discordです。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.868Z"
+      },
+      {
+        "id": "mrxfpfmy4yrciu",
+        "text": "参加者同士の交流、質問、運営からのお知らせを目的としています。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.898Z"
+      },
+      {
+        "id": "mrxfpfoibz00n9",
+        "text": "Q. マイクラサーバーの入り方が分かりません",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.954Z"
+      },
+      {
+        "id": "mrxfpfp9p7zwkn",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:57.981Z"
+      },
+      {
+        "id": "mrxfpfqcqepmcs",
+        "text": "統合版のみ対応です。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.020Z"
+      },
+      {
+        "id": "mrxfpfr46r7kcn",
+        "text": "サーバーIP・ポートは <#1442464697030021273>  を確認してください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.048Z"
+      },
+      {
+        "id": "mrxfpfsz2q75t5",
+        "text": "Q. Java版でも参加できますか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.115Z"
+      },
+      {
+        "id": "mrxfpftugtp8lf",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.146Z"
+      },
+      {
+        "id": "mrxfpfuj6y9dvo",
+        "text": "できません。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.171Z"
+      },
+      {
+        "id": "mrxfpfvd0crhid",
+        "text": "このサーバーは Minecraft統合版専用です。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.201Z"
+      },
+      {
+        "id": "mrxfpfxjdr3yjt",
+        "text": "Q. 宣伝してもいいですか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.279Z"
+      },
+      {
+        "id": "mrxfpfynq991te",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.319Z"
+      },
+      {
+        "id": "mrxfpfzpv1ejqw",
+        "text": "他サーバーの宣伝は禁止です。招待リンクはAutoModにより検知されます。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.357Z"
+      },
+      {
+        "id": "mrxfpg0u2nzm79",
+        "text": "場合によってはタイムアウト・BANなどの措置を行います。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.398Z"
+      },
+      {
+        "id": "mrxfpg1v10tmzd",
+        "text": "むやみやたらに宣伝しないでください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.435Z"
+      },
+      {
+        "id": "mrxfpg401kswsx",
+        "text": "Q. なぜメッセージが消された/警告されましたか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.512Z"
+      },
+      {
+        "id": "mrxfpg4w6cbn51",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.544Z"
+      },
+      {
+        "id": "mrxfpg5v016djt",
+        "text": "このサーバーでは AutoModを使用しています。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.579Z"
+      },
+      {
+        "id": "mrxfpg6sctupe8",
+        "text": "以下の行為は自動で制限されます。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.612Z"
+      },
+      {
+        "id": "mrxfpg7qjxiz74",
+        "text": "連投、スパム行為",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.646Z"
+      },
+      {
+        "id": "mrxfpg8nb48urr",
+        "text": "禁止ワードの使用",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.679Z"
+      },
+      {
+        "id": "mrxfpg9lj7aoy2",
+        "text": "宣伝チャンネル以外でのリンク投稿",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.713Z"
+      },
+      {
+        "id": "mrxfpgai9o4g5x",
+        "text": "※ 悪意がなくても自動で反応する場合があります。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.746Z"
+      },
+      {
+        "id": "mrxfpgbglm2ut2",
+        "text": "また、運営により手動で消される場合もあります。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.780Z"
+      },
+      {
+        "id": "mrxfpgdnbgln0l",
+        "text": "Q. タイムアウトされました。解除できますか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.859Z"
+      },
+      {
+        "id": "mrxfpgetuhxon0",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.901Z"
+      },
+      {
+        "id": "mrxfpgftckl4x6",
+        "text": "基本的に自動で解除されます。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.937Z"
+      },
+      {
+        "id": "mrxfpggzgxvu2w",
+        "text": "納得できない場合のみ、 <@&1377206788298117161> の誰かにDMしてください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:58.979Z"
+      },
+      {
+        "id": "mrxfpgj55z461q",
+        "text": "Q. ルールはどこにありますか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.057Z"
+      },
+      {
+        "id": "mrxfpgk7xuv4y8",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.095Z"
+      },
+      {
+        "id": "mrxfpgla9d8592",
+        "text": "<#1377250662655594537> チャンネルを必ず確認してください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.134Z"
+      },
+      {
+        "id": "mrxfpgmdhxpum9",
+        "text": "また、参加した時点でルールに同意したものとみなされます。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.173Z"
+      },
+      {
+        "id": "mrxfpgomgjvcaq",
+        "text": "Q. 荒らし・違反者を見つけたら？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.254Z"
+      },
+      {
+        "id": "mrxfpgpm0dykt2",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.290Z"
+      },
+      {
+        "id": "mrxfpgqsqdvat7",
+        "text": "反応せず、",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.332Z"
+      },
+      {
+        "id": "mrxfpgrsz2gjmf",
+        "text": "メッセージリンク",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.368Z"
+      },
+      {
+        "id": "mrxfpgso5ytgac",
+        "text": "スクリーンショット",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.400Z"
+      },
+      {
+        "id": "mrxfpgtnpqhg5a",
+        "text": "を <@&1377206788298117161> に送ってください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.435Z"
+      },
+      {
+        "id": "mrxfpgvhe6zu32",
+        "text": "Q. BOTが反応しない/使い方が分かりません",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.501Z"
+      },
+      {
+        "id": "mrxfpgwfdho56p",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.535Z"
+      },
+      {
+        "id": "mrxfpgxdkybuyl",
+        "text": "一部BOTは現在使用不可または管理者専用です。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.569Z"
+      },
+      {
+        "id": "mrxfpgyllshss3",
+        "text": "不具合の可能性がある場合は <#1377231547048001536>  で聞いてください。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.613Z"
+      },
+      {
+        "id": "mrxfph0qk2uxpo",
+        "text": "Q. 年齢制限はありますか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.690Z"
+      },
+      {
+        "id": "mrxfph1qj62erk",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.726Z"
+      },
+      {
+        "id": "mrxfph2xrdd8hr",
+        "text": "明確な年齢制限はありませんが、",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.769Z"
+      },
+      {
+        "id": "mrxfph3x3g8gnu",
+        "text": "治安維持のため、暴言・隠しなしの下ネタ・過度な発言は禁止です。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.805Z"
+      },
+      {
+        "id": "mrxfph64eyyf4y",
+        "text": "Q.初心者です。まず何をすればいいですか？",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.884Z"
+      },
+      {
+        "id": "mrxfph790o8mdl",
+        "text": "A.",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.925Z"
+      },
+      {
+        "id": "mrxfph8aqbeyfi",
+        "text": "<id:guide> の通りにすればOKです。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:34:59.962Z"
+      },
+      {
+        "id": "mrxfph9evl103m",
+        "text": "詳しくは以下の通りです。",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.002Z"
+      },
+      {
+        "id": "mrxfphah715pqc",
+        "text": "1. <#1377250662655594537> からルールを確認する",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.041Z"
+      },
+      {
+        "id": "mrxfphbkezu119",
+        "text": "2. <#1377208358347604010> から認証をする",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.080Z"
+      },
+      {
+        "id": "mrxfphcqx8nsj8",
+        "text": "3. <#1442464697030021273> から参加方法を確認する",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.122Z"
+      },
+      {
+        "id": "mrxfphdq5qkjop",
+        "text": "4. <#1434842519501541501> 、 <#1464439246818639973> からロールを選択",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.158Z"
+      },
+      {
+        "id": "mrxfphen1yxm8s",
+        "text": "5. [公式ステータスサイト](https://status.erbominecraft.com) からサーバーステータスを確認",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.191Z"
+      },
+      {
+        "id": "mrxfphfk7ad149",
+        "text": "6. <#1520262063539097651> を見ながらサーバーに参加！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.224Z"
+      },
+      {
+        "id": "mrxfphgi9edxbu",
+        "text": "7.楽しもう！",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.258Z"
+      },
+      {
+        "id": "mrxfphidtpcf4f",
+        "text": "困ったときは",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.325Z"
+      },
+      {
+        "id": "mrxfphjl3xwzc5",
+        "text": "まずこのFAQを見る",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.369Z"
+      },
+      {
+        "id": "mrxfphkk8xsw6c",
+        "text": "次に <#1377250662655594537> を確認",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.404Z"
+      },
+      {
+        "id": "mrxfphlpwns086",
+        "text": "それでも分からなければ <#1377231547048001536>  へ",
+        "tags": [],
+        "source": "import",
+        "createdAt": "2026-07-23T11:35:00.445Z"
+      },
+      {
+        "id": "mrxfxle7h5q0mr",
+        "text": "#キノキノサーバーの入り方  1.ゲーマータグ「Kidakunn」にフレンド申請を送ります 2.1分ほど待つとフレンドが追加され、フレンド欄に参加ボタンが表示されます 3.参加ボタンを押してロビーサーバーに参加します 4.ロビーサーバーの「エルボ！」のNPCをクリックし参加しましょう！",
+        "tags": [
+          "サーバーの入り方"
+        ],
+        "source": "manual",
+        "createdAt": "2026-07-23T11:41:18.607Z"
+      },
+      {
+        "id": "mry3iczx9n5ejs",
+        "text": "TajoとはTamago Job Warsの略です。\n職業を1つ選択し、6つ以上あるスキルから3つ選択します。\nチーム戦で、青赤に分かれ、赤は青の領地にあるタマゴを奪い、自陣に持ち帰ります。\nこれは青チームも同様です。\nそして3回奪ったチームが勝利です。\n15分タイマーがあり、もし0秒になると、ゲームが終了します。\nその際に勝敗が決まり、点数が同じだと引き分けになります。",
+        "tags": [
+          "Tajoとは"
+        ],
+        "source": "manual",
+        "createdAt": "2026-07-23T22:41:18.669Z"
+      },
+      {
+        "id": "mry4mo5wwx1ym0",
+        "text": "みなさん、派手に戦ってみたいと思ったことはありませんか？ そんな人におすすめのサーバー「Tajo」です！  TajoはTamago Job Warsの略で、タマゴ職業戦争と言います！  HiveのCTF(旗取りゲーム)を元にし、職業のスキルで戦います！  青赤のチームに分かれ、相手の陣地に行き、タマゴを奪い、持ち帰り奪うゲームですが、  そこに職業のスキルが混ざってきます。職業のスキルはかならず6つ以上あり、1ゲームではその中から3つ選択し、戦います。  そのような形なので、スキルが違うだけで戦い方が一気に変わります。  「今回は攻撃型にしよう！」、「サポートしようかな」  ただスキルを連打するのではなく、場を考えて使うなど、このゲームでは頭を使います。  それがこのゲームの魅力です。  職業はイチオシの職業をあげるとこんな感じです  ・ボンバー　（爆発で妨害や攻撃、移動をこなす）  ・狩人　（近距離の攻撃で相手に隙を与えない）  ・魔法使い　（魔法で相手を滅する）  ・エフェクター　（能力サポートで味方をサポートする）  入り方 ・ゲーマータグ「Kidakunn」に申請しフレンドになったあと、参加ボタンを押し、ロビーに参加します。  ・ロビーから見て右側にあるTajoのNPCをクリックすることで参加ができます！",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-23T23:12:39.380Z"
+      },
+      {
+        "id": "mry7egdml54k9r",
+        "text": "Tajoの現在の職業は、ボンバー、ソルジャー、狩人、魔法使い、トラッパー、モンスター使い、エフェクター、タンクである",
+        "tags": [
+          "Tajo"
+        ],
+        "source": "manual",
+        "createdAt": "2026-07-24T00:30:14.890Z"
+      },
+      {
+        "id": "mryz7ojpldzo5h",
+        "text": "サーバーの公式ステータスサイトは https://status.erbominecraft.com です",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-24T13:28:48.133Z"
+      },
+      {
+        "id": "mrzwhwlnd4mv06",
+        "text": "tj.job.name.bomber=ボンバー tj.bomber.skillname.1=ダイナマイト・ブースト tj.bomber.skillname.2=ボンバーストライク tj.bomber.skillname.3=スモークボム・ズ tj.bomber.skillname.4=ボンバーブラスター tj.bomber.skillname.5=ノックエクスプロージョン tj.bomber.skillname.6=自爆 item.tj:bomber_blaster=ボンバーブラスター item.tj:dynamite_boost=ダイナマイト・ブースト item.tj:bomber_strike=ボンバーストライク item.tj:smoke_bombs=スモークボム・ズ item.tj:knock_explosion=ノックエクスプロージョン item.tj:self_destruct=自爆  tj.job.name.solider=ソルジャー tj.solider.skillname.1=フォース・リフレクト tj.solider.skillname.2=ステイズ・アップ tj.solider.skillname.3=回転斬り tj.solider.skillname.4=スピアースロー tj.solider.skillname.5=アビリティアップ tj.solider.skillname.6=アビリティガード item.tj:force_reflect=フォース・リフレクト item.tj:stays_up=ステイズ・アップ item.tj:spinning_slash=回転斬り item.tj:spear_throw=スピアースロー item.tj:ability_up=アビリティアップ item.tj:ability_guard=アビリティガード item.tj:soldier_sword=兵士の剣 tj.text.spinning_slash.error.1=§c常にチャージ済みです tj.text.spinning_slash.error.2=§c別のスキルをチャージしています tj.text.ability_guard.error.1=§c常にチャージ済みです tj.text.ability_guard.error.2=§c別のスキルをチャージしています tj.text.spinning_slash.charged=§a「回転斬り」チャージ完了 兵士の剣で発動 tj.text.ability_guard.charged=§a「アビリティガード」チャージ完了 兵士の剣で発動 tj.text.solider.force_reflect.damage=§cソルジャーのフォースリフレクトによるダメージを受けた  tj.job.name.hunter=狩人 tj.hunter.skillname.1=斧投げ tj.hunter.skillname.2=透明の実 tj.hunter.skillname.3=ラッシュ tj.hunter.skillname.4=体力の実 tj.hunter.skillname.5=コモンズプロテクト tj.hunter.skillname.6=スピーダーブレイク tj.hunter.skillname.7=ハンティングガン item.tj:axe_throw=斧投げ item.tj:invisibility_fruit=透明の実 item.tj:rush=ラッシュ item.tj:health_fruit=体力の実 item.tj:commons_protect=コモンズプロテクト item.tj:speeder_break=スピーダーブレイク item.tj:hunting_gun=ハンティングガン item.tj:hunter_axe=ハンターの斧 tj.text.speeder_break.error.1=§c常にチャージ済みです tj.text.speeder_break.error.2=§c別のスキルをチャージしています tj.text.speeder_break.charged=§a「スピーダーブレイク」チャージ完了 ハンターの斧で発動",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-25T05:00:32.459Z"
+      },
+      {
+        "id": "mrzwiduajje59t",
+        "text": "tj.job.name.wizard=魔法使い tj.wizard.skillname.1=ファイア tj.wizard.skillname.2=メガファイア tj.wizard.skillname.3=ライトニング tj.wizard.skillname.4=メガライトニング tj.wizard.skillname.5=ブリザード tj.wizard.skillname.6=メガブリザード tj.wizard.skillname.7=キュアー item.tj:fire=ファイア item.tj:mega_fire=メガファイア item.tj:lightning=ライトニング item.tj:mega_lightning=メガライトニング item.tj:blizzard=ブリザード item.tj:mega_blizzard=メガブリザード item.tj:cure=キュアー item.tj:wizard_rod=魔法使いの杖 tj.text.set_skill.error.1=§c常にチャージ済みです tj.text.set_skill.error.2=§c別のスキルをチャージしています tj.text.fire.charged=§a「ファイア」チャージ完了 魔法使いの杖で発動 tj.text.mega_fire.charged=§a「メガファイア」チャージ完了 魔法使いの杖で発動 tj.text.lightning.charged=§a「ライトニング」チャージ完了 魔法使いの杖で発動 tj.text.mega_lightning.charged=§a「メガライトニング」チャージ完了 魔法使いの杖で発動 tj.text.blizzard.charged=§a「ブリザード」チャージ完了 魔法使いの杖で発動 tj.text.mega_blizzard.charged=§a「メガブリザード」チャージ完了 魔法使いの杖で発動 tj.text.cure.charged=§a「キュアー」チャージ完了 魔法使いの杖で発動  tj.job.name.trapper=トラッパー tj.trapper.skillname.1=ダメージの罠 tj.trapper.skillname.2=毒の罠 tj.trapper.skillname.3=ネズミ罠 tj.trapper.skillname.4=タレット tj.trapper.skillname.5=サポート・スプリンクラー tj.trapper.skillname.6=ファングズ・トラップ item.tj:damage_trap=ダメージの罠 item.tj:poison_trap=毒の罠 item.tj:mouse_trap=ネズミ罠 item.tj:turret=タレット item.tj:support_sprinkler=サポート・スプリンクラー item.tj:fangs_trap=ファングズ・トラップ entity.tj:turret.name=タレット entity.tj:turret_bullet.name=タレットの弾 tj.trapper.cannot_set=§cこのエリアに罠を置くことはできません。  tj.job.name.monster_tamer=モンスター使い tj.monster_tamer.skillname.1=モンスターズ・アップ tj.monster_tamer.skillname.2=ゾンビ召喚 tj.monster_tamer.skillname.3=スケルトン召喚 tj.monster_tamer.skillname.4=ストレイ召喚 tj.monster_tamer.skillname.5=ブリーズ召喚 tj.monster_tamer.skillname.6=ウィザースケルトン召喚 item.tj:monsters_up=モンスターズ・アップ item.tj:spawn_zombie=ゾンビ召喚 item.tj:spawn_skeleton=スケルトン召喚 item.tj:spawn_stray=ストレイ召喚 item.tj:spawn_breeze=ブリーズ召喚 item.tj:spawn_wither_skeleton=ウィザースケルトン召喚 item.tj:demon_eye_wand=魔眼のワンド tj.text.monsters_up.charged=§a「モンスターズ・アップ」チャージ完了 魔法使いの杖で発動 tj.text.spawn_zombie.charged=§a「ゾンビ召喚」チャージ完了 魔法使いの杖で発動 tj.text.spawn_skeleton.charged=§a「スケルトン召喚」チャージ完了 魔法使いの杖で発動 tj.text.spawn_stray.charged=§a「ストレイ召喚」チャージ完了 魔法使いの杖で発動 tj.text.spawn_breeze.charged=§a「ブリーズ召喚」チャージ完了 魔法使いの杖で発動 tj.text.spawn_wither_skeleton.charged=§a「ウィザースケルトン召喚」チャージ完了 魔法使いの杖で発動 entity.tj:tamer_zombie.name=ゾンビ entity.tj:tamer_skeleton.name=スケルトン entity.tj:tamer_stray.name=ストレイ entity.tj:tamer_breeze.name=ブリーズ entity.tj:tamer_wither_skeleton.name=ウィザースケルトン",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-25T05:00:54.802Z"
+      },
+      {
+        "id": "mrzwirhnlvvoq5",
+        "text": "tj.job.name.effecter=エフェクター tj.effecter.skillname.1=プルス・スピード tj.effecter.skillname.2=アタックブースター tj.effecter.skillname.3=エーディージャンプ tj.effecter.skillname.4=ギブアス・アブソープション tj.effecter.skillname.5=フレイムガード tj.effecter.skillname.6=ダーク・エンチャント tj.effecter.skillname.7=イベイジョン・サポート item.tj:effecter_mark=マーク item.tj:plus_speed=プルス・スピード item.tj:attack_booster=アタックブースター item.tj:add_jump=エーディージャンプ item.tj:give_us_absorption=ギブアス・アブソープション item.tj:flame_guard=フレイムガード item.tj:dark_enchant=ダーク・エンチャント item.tj:evasion_support=イベイジョン・サポート tj.text.effecter.mark=§6エフェクター（%s）がマークをしている！エフェクトを付与してもらおう！ tj.text.effecter.give.speed=§aエフェクターによって§e「速度上昇」§aが付与された！ tj.text.effecter.give.attack=§aエフェクターによって§e「攻撃力上昇」§aが付与された！ tj.text.effecter.give.jump=§aエフェクターによって§e「跳躍力」§aが付与された！ tj.text.effecter.give.absorption=§aエフェクターによって§e「衝撃吸収」§aが付与された！ tj.text.effecter.give.fire=§aエフェクターによって§e「火炎耐性」§aが付与された！ tj.text.effecter.give.dark=§aエフェクターによって§e「暗闇攻撃」§aが付与された！\\n攻撃時に暗闇効果を相手に与えることができるぞ！ tj.text.effecter.give.evasion=§aエフェクターによって§e「回避」§aが付与された！\\nスニーク時に前へ回避することができるぞ！  tj.effecter.description.1=周りの味方と自分にスピードを付与するサポートスキル。このスキルを使う際はマークを使おう。 tj.effecter.description.2=周りの味方と自分に攻撃力を付与するサポートスキル。このスキルを使う際はマークを使おう。 tj.effecter.description.3=周りの味方と自分に跳躍力を付与するサポートスキル。このスキルを使う際はマークを使おう。 tj.effecter.description.4=周りの味方と自分に衝撃吸収を付与するサポートスキル。このスキルを使う際はマークを使おう。 tj.effecter.description.5=周りの味方と自分に火炎耐性を付与するサポートスキル。このスキルを使う際はマークを使おう。 tj.effecter.description.6=周りの味方に暗闇攻撃を付与するサポートスキル。暗闇攻撃を付与された味方は敵に攻撃することで視界をくらませることができる。このスキルを使う際はマークを使おう。 tj.effecter.description.7=周りの味方に回避を付与するサポートスキル。回避を付与されたプレイヤーはスニークを使用することで前に飛ぶことができる。このスキルを使う際はマークを使おう。  tj.job.name.tank=タンク tj.tank.skillname.1=ダメージングガード tj.tank.skillname.2=シールド展開 tj.tank.skillname.3=フォルス・ノックバック tj.tank.skillname.4=リカバリー tj.tank.skillname.5=ボディブレス tj.tank.skillname.6=カナヅチデストロイ item.tj:tank_hammer=金槌 item.tj:damaging_guard=ダメージングガード item.tj:deploy_shield=シールド展開 item.tj:false_knockback=フォルス・ノックバック item.tj:recovery=リカバリー item.tj:body_press=ボディブレス item.tj:hammer_destroy=カナヅチデストロイ tj.text.hammer_destroy.charged=§a「カナヅチデストロイ」チャージ完了 金槌で発動  tj.tank.description.1=自身に攻撃の半分をガードするスキル。このスキルを使うことによって戦いでも驚異の耐久性を誇る。 tj.tank.description.2=前にシールドを展開するスキル。シールドに触れた敵は後ろに吹き飛ぶ。 tj.tank.description.3=自身のノックバックを無効化するスキル。このスキルによって戦いが有利になる。 tj.tank.description.4=スキルのクールダウンがある数×4（最大12体力）回復することができるスキル。このスキルによって体力は完全状態となる。 tj.tank.description.5=跳躍力が付与され、上に飛び下に落ちることでダメージで牽制を行うことができるスキル。敵にダメージを与えたい時に便利。 tj.tank.description.6=金槌を持ち思いっきり地面を叩くスキル。ダメージ自体こそは低いが、鈍足付与ができたり、クールダウンが比較的短めなので、継続的に使える。",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-25T05:01:12.491Z"
+      },
+      {
+        "id": "mrzwj55kntn56n",
+        "text": "tj.bomber.description.1=自分からダイナマイトを生成し前に大きく飛ぶスキル。移動に使え、さらにそれに伴って発生する小さい衝撃波で相手を飛ばすことができる。 tj.bomber.description.2=爆弾をストレートに投げるスキル。単純なスキルだが爆発によって相手は大きなダメージを負う。 tj.bomber.description.3=大きな煙を発生させる爆弾を投げるスキル。煙はとても大きく、視界が簡単に奪われてしまう。 tj.bomber.description.4=ボンバーブラスターで爆弾を一度で3回撃てるスキル。使い分けが大事。 tj.bomber.description.5=大きな衝撃波で相手を飛ばすスキル。範囲は限られるが近くに来た敵を確実に遠くに追いやる力を持つ。 tj.bomber.description.6=とてつもない爆発を発生させ、自らも犠牲とするスキル。範囲がとても広く、効果力を誇る。ただし、使い方に注意。  tj.soldier.description.1=相手から受けるダメージを半減し、等倍で返すスキル。継続時間が15秒なので、使いこなしが大事。ちなみに、射撃物や投てき物のリフレクトはできない。 tj.soldier.description.2=攻撃力、スピード、ジャンプ力を上げるスキル。効果時間は15秒、上手く使おう。 tj.soldier.description.3=回転して周りの敵にダメージを与えるスキル。与えるダメージは10と、加えることができれば戦局が変わる。 tj.soldier.description.4=槍を投げて相手をけん制するスキル。ダメージは8、クールダウンは6秒、それに鈍足を加えることができるので、アタック兼妨害を兼ね備えている。 tj.soldier.description.5=体力、防御力、そして体力を少々回復することができるスキル。クールダウンが長めなので、使う場面は分けよう。 tj.soldier.description.6=前方近くにいる敵を連続するダメージで倒すスキル。クールダウンが長いので、いざとなったときに使えるようにしておこう。  tj.hunter.description.1=斧を前方に複数個投げてダメージを与えるスキル。ダメージを与える事で盲目を付与させることができる。クールダウンが10秒。 tj.hunter.description.2=この実を食べることで透明になれるスキル。パーティクルは表示される。ばれないように敵のタマゴを奪うのに適している。 tj.hunter.description.3=スピードを付与し敵を高間隔でダメージを与えられるスキル。制限時間が短めなので、状況をうまく把握して使おう。 tj.hunter.description.4=この実を食べることで体力が増え、回復するスキル。戦場では驚異の耐久力を馳せるだろう。これも使いどころが重要。 tj.hunter.description.5=近くにいる味方には防御を付与し、近くにいる敵には鈍足と弱体化を付与するスキル。うまく使いこなせれば、相手をけん制することができる。 tj.hunter.description.6=加速し斧を振りかざすことで、大きなダメージを加えることができる。ちなみに、10秒以内に斧を振りかざさなければ、自動で振りかざされる。  tj.wizard.description.1=炎を前方に出し、相手にダメージを与えるスキル。クールダウンが短めで、ダメージをそこそこなので、継続的に使用可能である。 tj.wizard.description.2=爆炎を前方に出し、とんでもないダメージを広範囲に与えるスキル。その代わり、クールダウンは長い。 tj.wizard.description.3=雷を円状に15マス以内にいる敵に落とすスキル。クールダウンが短めで、ついでのダメージに使いやすい。 tj.wizard.description.4=大きな雷を円状に12マス以内にいる敵に落とすスキル。威力はプレイヤーを瞬殺できるほどの威力を持つが、避けやすく、巻き添えを食らいやすい． tj.wizard.description.5=冷氷を前方に出し、ダメージと鈍足を与えるスキル。クールダウンが短めなので、妨害に使える。 tj.wizard.description.6=氷の塊を召喚するスキル。鈍足と相当の火力を誇る。 tj.wizard.description.7=周りにいる味方を回復させるスキル。回復力が高めだが、クールダウンは少し長い。  tj.trapper.description.1=敵が通ると10ダメージが入る罠を置くスキル。一度のスキルで3回置くことができるので、上手く使おう。 tj.trapper.description.2=敵が通ると4ダメージが入り、致死毒を与える罠を置くスキル。一度のスキルで3回置くことができるので、上手く使おう。 tj.trapper.description.3=敵が通ると4ダメージが入り、鈍足と弱体化を与える罠を置くスキル。一度のスキルで3回置くことができるので、上手く使おう。 tj.trapper.description.4=敵を狙撃するタレットを置くスキル。タレットの体力は3で、一度のスキルで3回置けるので、時と場合を見て使おう。 tj.trapper.description.5=味方と自分にスピードと再生力を付与するスプリンクラーを置くスキル。味方の近くに置くことで、戦いの耐久性が強くなる。 tj.trapper.description.6=敵が通ると20ダメージと高火力を与える罠を置くスキル。一回のスキルで1個置けるので、使いこなしが大事。  tj.monster_tamer.description.1=召喚された味方と自分のモンスターに回復、スピード、攻撃力、防御力を与えるスキル。クールダウンが長めなので、上手く使おう。 tj.monster_tamer.description.2=味方のゾンビを4体召喚するスキル。普通のゾンビより体力は低いので、倒しやすい。他の職業のスキルのダメージを通す。 tj.monster_tamer.description.3=味方スケルトンを4体召喚するスキル。普通のスケルトンより体力は低いので、倒しやすい。他の職業のスキルのダメージを通す。 tj.monster_tamer.description.4=味方のストレイを4体召喚するスキル。普通のストレイより体力は低いので、倒しやすい。他の職業のスキルのダメージを通す。 tj.monster_tamer.description.5=味方のブリーズを4体召喚するスキル。普通のブリーズより体力は低いので、倒しやすい。他の職業のスキルのダメージを通す。 tj.monster_tamer.description.6=味方のウィザースケルトンを4体召喚するスキル。普通のウィザースケルトンより体力は低いので、倒しやすい。他の職業のスキルのダメージを通す。",
+        "tags": [],
+        "source": "manual",
+        "createdAt": "2026-07-25T05:01:30.200Z"
+      },
+      {
+        "id": "ms8iemmfjfzm45",
+        "text": "Tajoの作成者はオーナーのなつき。",
+        "tags": [
+          "Tajoの製作者"
+        ],
+        "source": "manual",
+        "createdAt": "2026-07-31T05:36:00.519Z"
+      }
+    ]
+  }
+}

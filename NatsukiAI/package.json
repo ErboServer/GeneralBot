@@ -1,0 +1,24 @@
+{
+  "name": "natsuki-ai",
+  "version": "1.2.0",
+  "description": "Discord AI bot with source-grounded server knowledge, memory and web search.",
+  "private": true,
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "build:knowledge": "python tools/build-knowledge.py",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/ai.js && node --check commands/ai-channel.js && node --check commands/memory.js && node --check commands/web.js && node --check src/ai.js && node --check src/knowledge.js && node --check src/respond.js && node --check src/store.js && node --check src/web.js && node --check src/config.js && node --check src/limit.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.6.1",
+    "openai": "^7.23.0"
+  }
+}

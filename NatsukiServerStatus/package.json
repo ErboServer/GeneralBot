@@ -1,0 +1,18 @@
+{
+  "name": "serverstatus",
+  "version": "1.0.1",
+  "main": "serverstatus.js",
+  "scripts": {
+    "start": "node serverstatus.js",
+    "check": "node --check serverstatus.js",
+    "test": "npm run check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Minecraft Bedrock server status bot for Discord.",
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.3.1"
+  }
+}
