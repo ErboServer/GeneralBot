@@ -158,7 +158,7 @@ async function getStatus(server) {
 function getStatusLabel(status) {
   if (status.online === true) return "🟢 オンライン";
   if (status.online === false) return "🔴 オフライン";
-  return "⚪ 取得失敗";
+  return "🔴 オフライン";
 }
 
 function formatPlayers(status) {
