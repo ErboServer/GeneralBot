@@ -5,8 +5,6 @@ const { lowMemoryCache } = require("../discord-cache");
 
 const UPDATE_INTERVAL_MS = 60000;
 const REQUEST_TIMEOUT_MS = 15000;
-const lastKnownStatuses = new Map();
-
 const SERVERS = [
   {
     name: "ハブ",
@@ -124,29 +122,18 @@ async function getStatus(server) {
       error: null
     };
 
-    lastKnownStatuses.set(server.name, status);
     return status;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     const details = getErrorDetails(error);
     console.warn(`[NatsukiServerStatus] ${server.name} (${url}) status request failed: ${details}`);
 
-    const previous = lastKnownStatuses.get(server.name);
-    if (previous) {
-      return {
-        ...previous,
-        stale: true,
-        error: message
-      };
-    }
-
     return {
-      online: null,
+      online: false,
       players: null,
       max: null,
       version: "—",
       ping: null,
-      stale: false,
       transport: null,
       error: message
     };
@@ -196,27 +183,21 @@ async function startServerStatus(options = {}) {
   async function updateEmbed() {
     const message = await getTargetMessage();
     const statuses = await Promise.all(SERVERS.map(getStatus));
-    const anyOffline = statuses.some(status => status.online === false);
-    const anyError = statuses.some(status => status.online === null);
-
     const description = SERVERS.map((server, index) => {
       const status = statuses[index];
-      const staleLabel = status.stale ? "\n⚠️ 前回の取得結果" : "";
-
       return [
         `**${server.name}**`,
-        `${getStatusLabel(status)}${staleLabel}`,
+        getStatusLabel(status),
         `プレイヤー数 ${formatPlayers(status)}`,
         `Ping: ${formatPing(status)}`,
         `Version: ${status.version}`
       ].join("\n");
     }).join("\n\n");
 
-    const color = anyOffline ? 0xff5757 : anyError ? 0xe0aa39 : 0x22c55e;
     const embed = new EmbedBuilder()
       .setTitle("Natsuki Community Status")
       .setDescription(description)
-      .setColor(color)
+      .setColor(0xe0aa39)
       .setFooter({ text: "自動更新中" })
       .setTimestamp();
 
