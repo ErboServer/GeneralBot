@@ -6,9 +6,9 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "start": "node --max-old-space-size=112 --max-semi-space-size=2 manager.js",
+    "start": "node manager.js",
     "check": "node --check manager.js && node --check health-server.js && node --check NatsukiServerStatus/serverstatus.js && node --check NatsukiAI/index.js",
-    "test": "node --test"
+    "test": "node --test tests/health-server.test.js"
   },
   "dependencies": {
     "discord.js": "^14.27.0",

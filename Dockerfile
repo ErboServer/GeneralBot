@@ -20,6 +20,8 @@ RUN python3 -m venv /opt/venv \
 
 COPY . .
 
+RUN npm run check && npm test && /opt/venv/bin/python -m py_compile status.py
+
 EXPOSE 10000
 
 CMD ["npm", "start"]
