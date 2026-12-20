@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
-DATA_FILE = BASE_DIR / "last_used.json"
+DATA_FILE = Path(os.getenv("GENERAL_DATA_FILE", "").strip() or (BASE_DIR / "last_used.json")).expanduser()
 TZ = ZoneInfo("Asia/Tokyo")
 
 RETRY_MIN_SECONDS = 5
@@ -342,6 +342,7 @@ def load_data():
 
 
 def save_data(data):
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     temporary_file = DATA_FILE.with_suffix(DATA_FILE.suffix + ".tmp")
     with temporary_file.open("w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)

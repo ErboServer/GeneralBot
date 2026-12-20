@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
+const http = require('node:http');
 const { createInterface } = require('node:readline');
+const { createHealthServer } = require('./health-server');
 
 const ROOT = __dirname;
 const AI_DIR = path.join(ROOT, 'NatsukiAI');
@@ -34,7 +36,9 @@ const MANAGED_ENV_KEYS = new Set([
   'MEMORY_MAX_TEXT_LENGTH',
   'MEMORY_IMPORT_MAX_BYTES',
   'CHANNEL_ID',
-  'MESSAGE_ID'
+  'MESSAGE_ID',
+  'PORT',
+  'DATA_DIR'
 ]);
 
 const children = new Map();
@@ -43,10 +47,53 @@ let aiRuntime = null;
 let shuttingDown = false;
 let shutdownTimer = null;
 let exitCode = 0;
+const healthState = {
+  phase: 'starting',
+  general: 'starting',
+  status: 'starting',
+  ai: 'starting',
+  shuttingDown: false,
+  startedAt: Date.now()
+};
+const generalReadyBots = new Set();
 
 function log(message) {
   console.log(`[Manager] ${message}`);
 }
+
+function updateReadiness() {
+  if (healthState.general === 'connected' && healthState.status === 'connected' && healthState.ai === 'connected') {
+    healthState.phase = 'ready';
+  }
+}
+
+function watchDiscordReady(client, key) {
+  const markReady = () => {
+    healthState[key] = 'connected';
+    updateReadiness();
+  };
+
+  if (client.isReady()) {
+    markReady();
+  } else {
+    client.once('ready', markReady);
+  }
+}
+
+const HTTP_PORT = Number(process.env.PORT || 10000);
+if (!Number.isInteger(HTTP_PORT) || HTTP_PORT < 1 || HTTP_PORT > 65535) {
+  throw new Error('PORT must be an integer between 1 and 65535.');
+}
+
+const httpServer = createHealthServer(() => healthState);
+httpServer.on('error', error => {
+  log(`HTTPサーバーでエラーが発生しました: ${error.message}`);
+  exitCode = 1;
+  shutdown('HTTP server error');
+});
+httpServer.listen(HTTP_PORT, '0.0.0.0', () => {
+  log(`HTTP server listening on 0.0.0.0:${HTTP_PORT}`);
+});
 
 function forwardOutput(name, stream, method) {
   const lines = createInterface({ input: stream });
@@ -222,7 +269,18 @@ function launchGeneral() {
   });
 
   children.set('NatsukiGeneral (TOKEN1-3)', child);
-  forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stdout, log);
+  healthState.general = 'connecting';
+  forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stdout, line => {
+    const match = line.match(/\|\sINFO\s\|\sstatus\s\|\s(.+?) online$/);
+    if (match) {
+      generalReadyBots.add(match[1].trim());
+      if (generalReadyBots.size >= 3) {
+        healthState.general = 'connected';
+        updateReadiness();
+      }
+    }
+    log(line);
+  });
   forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stderr, message => console.error(`[Manager] ${message}`));
 
   child.once('error', error => {
@@ -251,12 +309,19 @@ function finishShutdown() {
     shutdownTimer = null;
   }
   log('すべてのBOTが終了しました。');
-  process.exit(exitCode);
+  if (httpServer.listening) {
+    httpServer.close(() => process.exit(exitCode));
+    httpServer.closeAllConnections?.();
+  } else {
+    process.exit(exitCode);
+  }
 }
 
 function shutdown(reason) {
   if (shuttingDown) return;
   shuttingDown = true;
+  healthState.shuttingDown = true;
+  healthState.phase = 'stopping';
   log(`停止処理を開始します (${reason})`);
 
   if (statusRuntime) {
@@ -311,24 +376,30 @@ function shutdown(reason) {
 
 async function bootstrapAndLaunch() {
   try {
+    healthState.phase = 'preparing';
     await ensureDependencies();
     if (shuttingDown) return;
 
+    healthState.phase = 'starting-bots';
     launchGeneral();
+    if (shuttingDown) return;
 
     const { startServerStatus } = require('./NatsukiServerStatus/serverstatus.js');
-    statusRuntime = startServerStatus({
+    statusRuntime = await startServerStatus({
       token: process.env.STATUS_DISCORD_TOKEN,
       channelId: process.env.CHANNEL_ID,
       messageId: process.env.MESSAGE_ID
     });
+    watchDiscordReady(statusRuntime.client, 'status');
 
     const { startAiBot } = require('./NatsukiAI/index.js');
     aiRuntime = await startAiBot();
+    watchDiscordReady(aiRuntime.client, 'ai');
 
-    log('5つのBOTを起動しました。');
-    log('Node.jsはNatsukiAIとNatsukiServerStatusで共有しています。');
-    log('HTTPサーバーは使用していません。停止するにはホスティングサービスの停止操作を使用してください。');
+    updateReadiness();
+    log('5つのBOTの起動処理が完了しました。Gateway接続を確認しています。');
+    log('HTTPヘルスチェック: /healthz');
+    log('HTTP準備状態: /readyz');
   } catch (error) {
     log(`起動に失敗しました: ${error.stack || error.message}`);
     exitCode = 1;

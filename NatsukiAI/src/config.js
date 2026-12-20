@@ -10,7 +10,6 @@ function readNonEmpty(name, fallback = '') {
 }
 
 const config = Object.freeze({
-  port: readPositiveInt('PORT', 10001, 1, 65535),
   aiUserCooldownMs: readPositiveInt('AI_USER_COOLDOWN_MS', 4000, 0, 3600000),
   aiMaxConcurrent: readPositiveInt('AI_MAX_CONCURRENT', 1, 1, 20),
   aiRequestTimeoutMs: readPositiveInt('AI_REQUEST_TIMEOUT_MS', 40000, 5000, 120000),

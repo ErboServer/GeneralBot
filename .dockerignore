@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+.venv
+python-packages
+.natsuki-dependencies.sha256
+__pycache__
+**/__pycache__
+*.py[cod]
+.env
+**/.env
+NatsukiAI/.env
+NatsukiServerStatus/.env

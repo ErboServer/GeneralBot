@@ -3,7 +3,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { config } = require('./config');
 
-const dataDir = path.join(__dirname, '..', 'data');
+const bundledDataDir = path.join(__dirname, '..', 'data');
+const dataDir = path.resolve(process.env.DATA_DIR || bundledDataDir);
 const settingsPath = path.join(dataDir, 'settings.json');
 const memoryPath = path.join(dataDir, 'memory.json');
 
@@ -20,7 +21,13 @@ function backupCorruptFile(filePath) {
 
 function ensureFile(filePath, fallback) {
   ensureDataDir();
-  if (!fs.existsSync(filePath)) writeJson(filePath, fallback);
+  if (fs.existsSync(filePath)) return;
+  const seedPath = path.join(bundledDataDir, path.basename(filePath));
+  if (path.resolve(seedPath) !== path.resolve(filePath) && fs.existsSync(seedPath)) {
+    fs.copyFileSync(seedPath, filePath);
+    return;
+  }
+  writeJson(filePath, fallback);
 }
 
 function readJson(filePath, fallback) {
@@ -43,7 +50,6 @@ function writeJson(filePath, value) {
   const payload = `${JSON.stringify(value, null, 2)}\n`;
   try {
     fs.writeFileSync(temporaryPath, payload, 'utf8');
-    if (fs.existsSync(filePath)) fs.rmSync(filePath, { force: true });
     fs.renameSync(temporaryPath, filePath);
   } catch (error) {
     try { fs.rmSync(temporaryPath, { force: true }); } catch {}

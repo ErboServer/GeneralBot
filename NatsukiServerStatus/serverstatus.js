@@ -171,7 +171,7 @@ function formatPing(status) {
   return `${status.ping}ms`;
 }
 
-function startServerStatus(options = {}) {
+async function startServerStatus(options = {}) {
   const localEnv = readLocalEnv();
   const token = String(options.token ?? process.env.STATUS_DISCORD_TOKEN ?? localEnv.DISCORD_TOKEN ?? process.env.DISCORD_TOKEN ?? "").trim();
   const channelId = String(options.channelId ?? process.env.CHANNEL_ID ?? localEnv.CHANNEL_ID ?? "").trim();
@@ -260,9 +260,13 @@ function startServerStatus(options = {}) {
     console.error("[NatsukiServerStatus] Discord client error:", error);
   });
 
-  client.login(token).catch(error => {
+  try {
+    await client.login(token);
+  } catch (error) {
+    client.destroy();
     console.error("[NatsukiServerStatus] Discord login failed:", error instanceof Error ? error.message : error);
-  });
+    throw error;
+  }
 
   return { client, stop };
 }
@@ -270,16 +274,13 @@ function startServerStatus(options = {}) {
 module.exports = { startServerStatus };
 
 if (require.main === module) {
-  let runtime;
-  try {
-    runtime = startServerStatus();
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : error);
-    process.exitCode = 1;
-  }
-
-  if (runtime) {
-    process.once("SIGINT", () => runtime.stop("SIGINT"));
-    process.once("SIGTERM", () => runtime.stop("SIGTERM"));
-  }
+  startServerStatus()
+    .then(runtime => {
+      process.once("SIGINT", () => runtime.stop("SIGINT"));
+      process.once("SIGTERM", () => runtime.stop("SIGTERM"));
+    })
+    .catch(error => {
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    });
 }
