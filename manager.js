@@ -83,7 +83,7 @@ function watchDiscordReady(client, key) {
   };
 
   if (client.isReady()) markReady();
-  else client.once('ready', markReady);
+  else client.once('clientReady', markReady);
 
   client.on('shardDisconnect', markDisconnected);
   client.on('shardReconnecting', markDisconnected);
