@@ -6,6 +6,8 @@ const http = require('node:http');
 const { createInterface } = require('node:readline');
 const { createHealthServer } = require('./health-server');
 
+require('dotenv').config({ path: path.join(__dirname, '.env'), override: false });
+
 const ROOT = __dirname;
 const AI_DIR = path.join(ROOT, 'NatsukiAI');
 const PYTHON_PACKAGES_DIR = path.join(ROOT, 'python-packages');
@@ -29,6 +31,7 @@ const MANAGED_ENV_KEYS = new Set([
   'GROQ_REASONING_EFFORT',
   'AI_USER_COOLDOWN_MS',
   'AI_MAX_CONCURRENT',
+  'AI_MAX_QUEUE',
   'AI_REQUEST_TIMEOUT_MS',
   'WEB_SEARCH_TIMEOUT_MS',
   'WEB_SEARCH_LIMIT',
@@ -62,9 +65,11 @@ function log(message) {
 }
 
 function updateReadiness() {
-  if (healthState.general === 'connected' && healthState.status === 'connected' && healthState.ai === 'connected') {
-    healthState.phase = 'ready';
-  }
+  const ready = healthState.general === 'connected'
+    && healthState.status === 'connected'
+    && healthState.ai === 'connected';
+  if (ready) healthState.phase = 'ready';
+  else if (healthState.phase === 'ready') healthState.phase = 'degraded';
 }
 
 function watchDiscordReady(client, key) {
@@ -72,12 +77,17 @@ function watchDiscordReady(client, key) {
     healthState[key] = 'connected';
     updateReadiness();
   };
+  const markDisconnected = () => {
+    healthState[key] = 'reconnecting';
+    updateReadiness();
+  };
 
-  if (client.isReady()) {
-    markReady();
-  } else {
-    client.once('ready', markReady);
-  }
+  if (client.isReady()) markReady();
+  else client.once('ready', markReady);
+
+  client.on('shardDisconnect', markDisconnected);
+  client.on('shardReconnecting', markDisconnected);
+  client.on('shardResume', markReady);
 }
 
 const HTTP_PORT = Number(process.env.PORT || 10000);
@@ -164,6 +174,10 @@ async function ensureNodeDependencies() {
     return;
   }
 
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('本番環境のNode.js依存関係が不足しています。Dockerイメージのビルドを確認してください。');
+  }
+
   const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   await runInstallStep(
     '共有Node.js依存関係',
@@ -205,6 +219,10 @@ async function ensurePythonDependencies() {
     }
     log('NatsukiGeneral のPython依存関係は準備済みです。');
     return;
+  }
+
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('本番環境のPython依存関係が不足しています。Dockerイメージのビルドを確認してください。');
   }
 
   const pipCheck = spawnSync(PYTHON, ['-m', 'pip', '--version'], { encoding: 'utf8', windowsHide: true });
@@ -271,13 +289,12 @@ function launchGeneral() {
   children.set('NatsukiGeneral (TOKEN1-3)', child);
   healthState.general = 'connecting';
   forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stdout, line => {
-    const match = line.match(/\|\sINFO\s\|\sstatus\s\|\s(.+?) online$/);
+    const match = line.match(/\|\sINFO\s\|\sstatus\s\|\sBOT_STATE\|(TOKEN[123])\|(ready|disconnected)$/);
     if (match) {
-      generalReadyBots.add(match[1].trim());
-      if (generalReadyBots.size >= 3) {
-        healthState.general = 'connected';
-        updateReadiness();
-      }
+      if (match[2] === 'ready') generalReadyBots.add(match[1]);
+      else generalReadyBots.delete(match[1]);
+      healthState.general = generalReadyBots.size === 3 ? 'connected' : 'reconnecting';
+      updateReadiness();
     }
     log(line);
   });
@@ -411,6 +428,8 @@ process.once('SIGINT', () => shutdown('SIGINT'));
 process.once('SIGTERM', () => shutdown('SIGTERM'));
 process.on('unhandledRejection', error => {
   console.error('[Manager] 未処理のPromise拒否:', error);
+  exitCode = 1;
+  shutdown('unhandledRejection');
 });
 process.on('uncaughtException', error => {
   console.error('[Manager] 未処理の例外:', error);

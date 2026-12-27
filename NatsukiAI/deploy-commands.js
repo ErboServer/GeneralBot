@@ -1,19 +1,27 @@
-require('dotenv').config();
+const path = require('node:path');
+const dotenv = require('dotenv');
+
+dotenv.config({ path: path.join(__dirname, '..', '.env'), override: false });
+dotenv.config({ path: path.join(__dirname, '.env'), override: false });
 
 const fs = require('node:fs');
-const path = require('node:path');
 const { REST, Routes } = require('discord.js');
 const { config } = require('./src/config');
 
 function loadCommands() {
   const commands = [];
   const commandsPath = path.join(__dirname, 'commands');
-  const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith('.js')).sort();
+  const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js')).sort();
+  const names = new Set();
+
   for (const file of commandFiles) {
     const command = require(path.join(commandsPath, file));
     if (!command?.data?.toJSON) throw new Error(`コマンド定義を読み込めません: ${file}`);
+    if (names.has(command.data.name)) throw new Error(`コマンド名が重複しています: ${command.data.name}`);
+    names.add(command.data.name);
     commands.push(command.data.toJSON());
   }
+
   return commands;
 }
 
@@ -37,6 +45,6 @@ const rest = new REST({ version: '10' }).setToken(config.discordToken);
     console.log(`Global commands registered: ${commands.length}`);
   } catch (error) {
     console.error('Command deployment failed:', error);
-    process.exit(1);
+    process.exitCode = 1;
   }
 })();

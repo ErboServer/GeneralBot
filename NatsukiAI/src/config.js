@@ -1,6 +1,8 @@
 function readPositiveInt(name, fallback, min = 1, max = 2147483647) {
-  const value = Number.parseInt(process.env[name] ?? '', 10);
-  if (!Number.isFinite(value)) return fallback;
+  const raw = String(process.env[name] ?? '').trim();
+  if (!/^\d+$/.test(raw)) return fallback;
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value)) return fallback;
   return Math.min(Math.max(value, min), max);
 }
 
@@ -12,6 +14,7 @@ function readNonEmpty(name, fallback = '') {
 const config = Object.freeze({
   aiUserCooldownMs: readPositiveInt('AI_USER_COOLDOWN_MS', 4000, 0, 3600000),
   aiMaxConcurrent: readPositiveInt('AI_MAX_CONCURRENT', 1, 1, 20),
+  aiMaxQueue: readPositiveInt('AI_MAX_QUEUE', 8, 0, 100),
   aiRequestTimeoutMs: readPositiveInt('AI_REQUEST_TIMEOUT_MS', 40000, 5000, 120000),
   webSearchTimeoutMs: readPositiveInt('WEB_SEARCH_TIMEOUT_MS', 10000, 3000, 60000),
   webSearchLimit: readPositiveInt('WEB_SEARCH_LIMIT', 5, 1, 10),
@@ -37,6 +40,10 @@ function validateStartup() {
   if (missing.length) {
     throw new Error(`必須の環境変数が未設定です: ${missing.join(', ')}`);
   }
+  const invalid = [];
+  if (!/^\d{17,20}$/.test(config.clientId)) invalid.push('CLIENT_ID');
+  if (config.guildId && !/^\d{17,20}$/.test(config.guildId)) invalid.push('GUILD_ID');
+  if (invalid.length) throw new Error(`環境変数の形式が正しくありません: ${invalid.join(', ')}`);
   if (config.groqMaxTokens > config.groqMaxTokensCap) {
     throw new Error('GROQ_MAX_TOKENS は GROQ_MAX_TOKENS_CAP 以下にしてください。');
   }

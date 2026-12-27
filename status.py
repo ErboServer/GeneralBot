@@ -5,6 +5,7 @@ import math
 import os
 import random
 import re
+import shutil
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -18,7 +19,8 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
-DATA_FILE = Path(os.getenv("GENERAL_DATA_FILE", "").strip() or (BASE_DIR / "last_used.json")).expanduser()
+DEFAULT_DATA_FILE = BASE_DIR / "last_used.json"
+DATA_FILE = Path(os.getenv("GENERAL_DATA_FILE", "").strip() or DEFAULT_DATA_FILE).expanduser()
 TZ = ZoneInfo("Asia/Tokyo")
 
 RETRY_MIN_SECONDS = 5
@@ -231,8 +233,17 @@ def configure_client(client, cfg):
     @client.event
     async def on_ready():
         logger.info("%s online", client.user)
+        logger.info("BOT_STATE|%s|ready", cfg["token_env"])
         if client.scheduler_task is None or client.scheduler_task.done():
             client.scheduler_task = asyncio.create_task(scheduler_loop(client, cfg))
+
+    @client.event
+    async def on_disconnect():
+        logger.info("BOT_STATE|%s|disconnected", cfg["token_env"])
+
+    @client.event
+    async def on_resumed():
+        logger.info("BOT_STATE|%s|ready", cfg["token_env"])
 
     @client.event
     async def on_message(message):
@@ -327,7 +338,11 @@ async def fetch_bedrock_status(address):
 
 def load_data():
     if not DATA_FILE.exists():
-        return {}
+        if DATA_FILE.resolve() != DEFAULT_DATA_FILE.resolve() and DEFAULT_DATA_FILE.is_file():
+            DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(DEFAULT_DATA_FILE, DATA_FILE)
+        else:
+            return {}
 
     try:
         with DATA_FILE.open("r", encoding="utf-8") as file:
@@ -491,12 +506,12 @@ async def run_supervised(label, factory, token):
         try:
             await client.start(token)
             logger.warning("[%s] クライアントが終了しました。再起動します", label)
-        except discord.LoginFailure:
-            logger.error("[%s] トークンが無効なため、このBotの起動を中止します", label)
-            return
-        except discord.PrivilegedIntentsRequired:
-            logger.error("[%s] 特権インテントが無効なため、このBotの起動を中止します", label)
-            return
+        except discord.LoginFailure as error:
+            logger.error("[%s] トークンが無効なため、プロセスを停止します", label)
+            raise RuntimeError(f"{label} のトークンが無効です") from error
+        except discord.PrivilegedIntentsRequired as error:
+            logger.error("[%s] 特権インテントが無効なため、プロセスを停止します", label)
+            raise RuntimeError(f"{label} の特権インテントが無効です") from error
         except Exception as error:
             detail = str(error).strip()
             summary = f"{type(error).__name__}: {detail}" if detail else type(error).__name__

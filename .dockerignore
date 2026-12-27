@@ -9,6 +9,8 @@ __pycache__
 **/__pycache__
 *.py[cod]
 .env
+.env.*
+!.env.example
 **/.env
-NatsukiAI/.env
-NatsukiServerStatus/.env
+**/.env.*
+!**/.env.example

@@ -34,7 +34,7 @@ async function startAiBot() {
   client.commands = new Collection();
   const recentMessages = new Map();
   const cooldownLimiter = new CooldownLimiter(config.aiUserCooldownMs);
-  const aiLimiter = new ConcurrencyLimiter(config.aiMaxConcurrent);
+  const aiLimiter = new ConcurrencyLimiter(config.aiMaxConcurrent, config.aiMaxQueue);
   let shuttingDown = false;
 
   function loadCommands() {
@@ -94,6 +94,7 @@ async function startAiBot() {
   function formatUserError(error) {
     const code = error?.code;
     if (code === 'AI_RATE_LIMIT') return error.message;
+    if (code === 'AI_BUSY') return error.message;
     if (code === 'AI_TIMEOUT') return error.message;
     if (code === 'AI_AUTH') return 'AIサービスの設定に問題があります。管理者に確認してください。';
     if (code === 'AI_NETWORK') return error.message;
