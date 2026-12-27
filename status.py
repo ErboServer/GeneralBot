@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
+load_dotenv(dotenv_path=ENV_FILE, override=False)
 DEFAULT_DATA_FILE = BASE_DIR / "last_used.json"
 DATA_FILE = Path(os.getenv("GENERAL_DATA_FILE", "").strip() or DEFAULT_DATA_FILE).expanduser()
 TZ = ZoneInfo("Asia/Tokyo")
@@ -43,8 +44,6 @@ NOISY_DISCORD_MESSAGES = (
     "Got a request to",
     "logging in using static token",
 )
-
-load_dotenv(dotenv_path=ENV_FILE, override=False)
 
 
 class CompactLogFilter(logging.Filter):
