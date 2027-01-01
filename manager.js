@@ -113,7 +113,7 @@ function findDiscordHttpStatus(error) {
       if (Number.isInteger(status) && status >= 400 && status <= 599) return status;
     }
     const message = String(current.message || '');
-    const match = message.match(/(?:HTTP\\s*)?(429|5\\d\\d)\\b/);
+    const match = message.match(/(?:HTTP\s*)?(429|5\d\d)\b/);
     if (match) return Number(match[1]);
     current = current.cause || current.original || null;
   }
@@ -128,11 +128,11 @@ function getDiscordErrorSummary(error) {
     const cfRay = headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown';
     const contentType = headers.get?.('content-type') || headers['content-type'] || 'unknown';
     const message = String(error?.message || '');
-    const html = /<!doctype\\s+html|<html\\b|cloudflare/i.test(message);
+    const html = /<!doctype\s+html|<html\b|cloudflare/i.test(message) || (/html/i.test(contentType) && /cloudflare/i.test(String(headers.get?.('server') || headers.server || '')));
     return `HTTP 429 (${html ? 'HTML/Cloudflare疑い' : 'rate limit'}, content-type=${contentType}, cf-ray=${cfRay})`;
   }
   if (status) return `HTTP ${status} (${error?.name || 'Discord error'})`;
-  const message = String(error?.message || error || '').replace(/\\s+/g, ' ').slice(0, 180);
+  const message = String(error?.message || error || '').replace(/\s+/g, ' ').slice(0, 180);
   return message || 'unknown error';
 }
 
@@ -179,15 +179,16 @@ async function runWithDiscordLoginGate(label, action) {
         const contentType = String(headers.get?.('content-type') || headers['content-type'] || '');
         const server = String(headers.get?.('server') || headers.server || '');
         const cfRay = String(headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown');
-        const html = /<!doctype\\s+html|<html\\b|cloudflare/i.test(message)
+        const html = /<!doctype\s+html|<html\b|cloudflare/i.test(message)
           || /html/i.test(contentType)
           || /cloudflare/i.test(server)
           || cfRay !== 'unknown';
         const latest = readDiscordAuthState();
         const strikes = Number(latest.cloudflare_strikes) || 0;
+        const retryAfter = Number(headers.get?.('retry-after') || headers['retry-after'] || 0);
         const cooldown = html
           ? Math.min(DISCORD_CLOUDFLARE_COOLDOWN_MS * (2 ** Math.min(strikes, 8)), DISCORD_MAX_CLOUDFLARE_COOLDOWN_MS)
-          : DISCORD_CLOUDFLARE_COOLDOWN_MS;
+          : Math.max(60000, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : DISCORD_CLOUDFLARE_COOLDOWN_MS);
         if (html) latest.cloudflare_strikes = strikes + 1;
         latest.cooldown_until_ms = Math.max(Number(latest.cooldown_until_ms) || 0, Date.now() + cooldown);
         latest.next_login_at_ms = Math.max(Number(latest.next_login_at_ms) || 0, latest.cooldown_until_ms);

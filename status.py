@@ -167,7 +167,7 @@ def get_http_diagnostics(error):
 
     is_html = bool(
         re.search(r"<\s*!doctype\s+html|<\s*html\b", body[:1000], re.IGNORECASE)
-    ) or "cloudflare" in server.lower() or cf_ray != "unknown"
+    ) or ("html" in content_type.lower() and "cloudflare" in server.lower())
 
     if retry_after is None:
         try:
