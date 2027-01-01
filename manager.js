@@ -48,7 +48,8 @@ const MANAGED_ENV_KEYS = new Set([
   'PORT',
   'DATA_DIR',
   'DISCORD_AUTH_STATE_FILE',
-  'DISCORD_LOGIN_INITIAL_DELAY_SECONDS'
+  'DISCORD_LOGIN_INITIAL_DELAY_SECONDS',
+  'DISCORD_LOGIN_NOT_BEFORE'
 ]);
 
 const children = new Map();
@@ -179,16 +180,22 @@ async function runWithDiscordLoginGate(label, action) {
         const contentType = String(headers.get?.('content-type') || headers['content-type'] || '');
         const server = String(headers.get?.('server') || headers.server || '');
         const cfRay = String(headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown');
-        const html = /<!doctype\s+html|<html\b|cloudflare/i.test(message)
-          || /html/i.test(contentType)
-          || /cloudflare/i.test(server)
-          || cfRay !== 'unknown';
+        const html = /<!doctype\\s+html|<html\\b/i.test(message)
+          || (/html/i.test(contentType) && /cloudflare/i.test(server));
         const latest = readDiscordAuthState();
         const strikes = Number(latest.cloudflare_strikes) || 0;
-        const retryAfter = Number(headers.get?.('retry-after') || headers['retry-after'] || 0);
-        const cooldown = html
+        const retryAfterValue = headers.get?.('retry-after') || headers['retry-after'] || '';
+        const retryAfterSeconds = Number(retryAfterValue);
+        const retryAfterDate = Date.parse(String(retryAfterValue));
+        const retryAfterMs = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+          ? retryAfterSeconds * 1000
+          : Number.isFinite(retryAfterDate)
+            ? Math.max(0, retryAfterDate - Date.now())
+            : 0;
+        const fallbackCooldown = html
           ? Math.min(DISCORD_CLOUDFLARE_COOLDOWN_MS * (2 ** Math.min(strikes, 8)), DISCORD_MAX_CLOUDFLARE_COOLDOWN_MS)
-          : Math.max(60000, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : DISCORD_CLOUDFLARE_COOLDOWN_MS);
+          : 60000;
+        const cooldown = Math.max(retryAfterMs, fallbackCooldown);
         if (html) latest.cloudflare_strikes = strikes + 1;
         latest.cooldown_until_ms = Math.max(Number(latest.cooldown_until_ms) || 0, Date.now() + cooldown);
         latest.next_login_at_ms = Math.max(Number(latest.next_login_at_ms) || 0, latest.cooldown_until_ms);
@@ -448,7 +455,7 @@ function createGeneralEnv() {
     if (process.env[key] !== undefined) env[key] = process.env[key];
   }
   env.DISCORD_AUTH_STATE_FILE = DISCORD_AUTH_STATE_FILE;
-  env.DISCORD_LOGIN_INITIAL_DELAY_SECONDS = '180';
+  env.DISCORD_LOGIN_INITIAL_DELAY_SECONDS = '0';
   if (process.platform !== 'win32') {
     env.PYTHONPATH = [PYTHON_PACKAGES_DIR, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter);
   }
@@ -584,6 +591,16 @@ async function bootstrapAndLaunch() {
     if (shuttingDown) return;
 
     healthState.phase = 'starting-bots';
+
+    const defaultLoginNotBefore = Date.parse('2027-01-01T17:45:00Z');
+    const configuredLoginNotBefore = process.env.DISCORD_LOGIN_NOT_BEFORE
+      ? Date.parse(process.env.DISCORD_LOGIN_NOT_BEFORE)
+      : defaultLoginNotBefore;
+    if (Number.isFinite(configuredLoginNotBefore) && configuredLoginNotBefore > Date.now()) {
+      const waitMilliseconds = configuredLoginNotBefore - Date.now();
+      log(`Discordの一時制限に対応するため、全Botの初回ログインをあと${Math.ceil(waitMilliseconds / 1000)}秒停止します。`);
+      await sleep(waitMilliseconds);
+    }
 
     const { startServerStatus } = require('./NatsukiServerStatus/serverstatus.js');
     const { startAiBot } = require('./NatsukiAI/index.js');

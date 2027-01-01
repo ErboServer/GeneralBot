@@ -199,9 +199,13 @@ def record_discord_rate_limit(label, error):
     if details["is_html"]:
         strikes = int(state.get("cloudflare_strikes", 0) or 0) + 1
         state["cloudflare_strikes"] = strikes
-        cooldown_seconds = min(
+        fallback_cooldown_seconds = min(
             DISCORD_CLOUDFLARE_COOLDOWN_SECONDS * (2 ** min(strikes - 1, 8)),
             DISCORD_MAX_CLOUDFLARE_COOLDOWN_SECONDS,
+        )
+        cooldown_seconds = max(
+            float(details["retry_after"] or 0),
+            fallback_cooldown_seconds,
         )
         response_type = "HTML/Cloudflare疑い"
     else:
@@ -718,7 +722,10 @@ async def run_supervised(label, factory, token):
             delay = RETRY_MIN_SECONDS
 
         wait_seconds = max(delay, cooldown_seconds)
-        wait_seconds = max(1, int(wait_seconds * random.uniform(0.9, 1.1)))
+        if cooldown_seconds > 0:
+            wait_seconds = int(math.ceil(wait_seconds + random.uniform(1, 5)))
+        else:
+            wait_seconds = max(1, int(wait_seconds * random.uniform(0.9, 1.1)))
         logger.info("[%s] %d秒後に再接続を試みます", label, wait_seconds)
         await asyncio.sleep(wait_seconds)
         delay = min(max(delay, RETRY_MIN_SECONDS) * 2, RETRY_MAX_SECONDS)
