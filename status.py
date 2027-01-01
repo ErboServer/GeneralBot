@@ -25,10 +25,23 @@ DEFAULT_DATA_FILE = BASE_DIR / "last_used.json"
 DATA_FILE = Path(os.getenv("GENERAL_DATA_FILE", "").strip() or DEFAULT_DATA_FILE).expanduser()
 TZ = ZoneInfo("Asia/Tokyo")
 
-RETRY_MIN_SECONDS = 5
-RETRY_MAX_SECONDS = 300
+RETRY_MIN_SECONDS = 60
+RETRY_MAX_SECONDS = 1800
 STABLE_RUN_SECONDS = 600
 MAX_LOG_MESSAGE_LENGTH = 400
+DISCORD_AUTH_STATE_FILE = Path(
+    os.getenv(
+        "DISCORD_AUTH_STATE_FILE",
+        str(Path(os.getenv("TEMP") or "/tmp") / "natsuki-discord-auth-state.json"),
+    )
+).expanduser()
+DISCORD_LOGIN_SPACING_SECONDS = max(10, int(os.getenv("DISCORD_LOGIN_SPACING_SECONDS", "60")))
+DISCORD_CLOUDFLARE_COOLDOWN_SECONDS = max(60, int(os.getenv("DISCORD_CLOUDFLARE_COOLDOWN_SECONDS", "900")))
+DISCORD_MAX_CLOUDFLARE_COOLDOWN_SECONDS = max(
+    DISCORD_CLOUDFLARE_COOLDOWN_SECONDS,
+    int(os.getenv("DISCORD_MAX_CLOUDFLARE_COOLDOWN_SECONDS", "21600")),
+)
+DISCORD_LOGIN_LOCK = asyncio.Lock()
 
 GATEWAY_CONNECTED_PATTERN = re.compile(
     r"Shard ID \S+ has connected to Gateway: .*? \(Session ID: (\w+)\)\.?",
@@ -96,6 +109,174 @@ def setup_logging():
 
 setup_logging()
 logger = logging.getLogger("status")
+
+
+def load_discord_auth_state():
+    try:
+        with DISCORD_AUTH_STATE_FILE.open("r", encoding="utf-8") as file:
+            state = json.load(file)
+        if isinstance(state, dict):
+            return state
+    except (OSError, json.JSONDecodeError):
+        pass
+    return {
+        "next_login_at_ms": 0,
+        "cooldown_until_ms": 0,
+        "cloudflare_strikes": 0,
+    }
+
+
+def save_discord_auth_state(state):
+    DISCORD_AUTH_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    temporary_file = DISCORD_AUTH_STATE_FILE.with_name(
+        f"{DISCORD_AUTH_STATE_FILE.name}.{os.getpid()}.tmp"
+    )
+    with temporary_file.open("w", encoding="utf-8") as file:
+        json.dump(state, file, ensure_ascii=False)
+    os.replace(temporary_file, DISCORD_AUTH_STATE_FILE)
+
+
+def find_http_exception(error):
+    current = error
+    seen = set()
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        if isinstance(current, discord.HTTPException):
+            return current
+        current = getattr(current, "__cause__", None) or getattr(current, "__context__", None)
+    return None
+
+
+def get_http_diagnostics(error):
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", {}) or {}
+    body = str(getattr(error, "text", "") or "")
+    content_type = str(headers.get("Content-Type", "unknown"))
+    server = str(headers.get("Server", "unknown"))
+    cf_ray = str(headers.get("CF-Ray", headers.get("cf-ray", "unknown")))
+    scope = str(headers.get("X-RateLimit-Scope", "unknown"))
+    retry_after = None
+
+    for header_name in ("Retry-After", "X-RateLimit-Reset-After"):
+        try:
+            retry_after = float(headers.get(header_name))
+            if retry_after >= 0:
+                break
+        except (TypeError, ValueError):
+            retry_after = None
+
+    is_html = bool(
+        re.search(r"<\s*!doctype\s+html|<\s*html\b", body[:1000], re.IGNORECASE)
+    ) or "cloudflare" in server.lower() or cf_ray != "unknown"
+
+    if retry_after is None:
+        try:
+            payload = json.loads(body)
+            retry_after = float(payload.get("retry_after")) if isinstance(payload, dict) else None
+        except (TypeError, ValueError, json.JSONDecodeError):
+            retry_after = None
+
+    return {
+        "status": int(getattr(error, "status", 0) or 0),
+        "content_type": content_type,
+        "server": server,
+        "cf_ray": cf_ray,
+        "scope": scope,
+        "retry_after": retry_after,
+        "is_html": is_html,
+    }
+
+
+def record_discord_rate_limit(label, error):
+    http_error = find_http_exception(error)
+    if http_error is None or int(getattr(http_error, "status", 0) or 0) != 429:
+        return 0
+
+    details = get_http_diagnostics(http_error)
+    state = load_discord_auth_state()
+    now_ms = int(time.time() * 1000)
+
+    if details["is_html"]:
+        strikes = int(state.get("cloudflare_strikes", 0) or 0) + 1
+        state["cloudflare_strikes"] = strikes
+        cooldown_seconds = min(
+            DISCORD_CLOUDFLARE_COOLDOWN_SECONDS * (2 ** min(strikes - 1, 8)),
+            DISCORD_MAX_CLOUDFLARE_COOLDOWN_SECONDS,
+        )
+        response_type = "HTML/Cloudflare疑い"
+    else:
+        cooldown_seconds = max(float(details["retry_after"] or 0), 60.0)
+        response_type = "JSON/API rate limit"
+
+    cooldown_until_ms = now_ms + int(cooldown_seconds * 1000)
+    state["cooldown_until_ms"] = max(
+        int(state.get("cooldown_until_ms", 0) or 0),
+        cooldown_until_ms,
+    )
+    state["next_login_at_ms"] = max(
+        int(state.get("next_login_at_ms", 0) or 0),
+        state["cooldown_until_ms"],
+    )
+    save_discord_auth_state(state)
+
+    logger.error(
+        "[%s] Discord HTTP 429診断: type=%s content_type=%s server=%s cf_ray=%s scope=%s retry_after=%s cooldown=%ss",
+        label,
+        response_type,
+        details["content_type"],
+        details["server"],
+        details["cf_ray"],
+        details["scope"],
+        details["retry_after"],
+        cooldown_seconds,
+    )
+    return int(cooldown_seconds)
+
+
+def mark_discord_login_success():
+    state = load_discord_auth_state()
+    state["cloudflare_strikes"] = 0
+    if int(state.get("cooldown_until_ms", 0) or 0) <= int(time.time() * 1000):
+        state["cooldown_until_ms"] = 0
+    save_discord_auth_state(state)
+
+
+async def wait_for_discord_login_slot(label):
+    async with DISCORD_LOGIN_LOCK:
+        while True:
+            state = load_discord_auth_state()
+            now_ms = int(time.time() * 1000)
+            wait_until_ms = max(
+                int(state.get("next_login_at_ms", 0) or 0),
+                int(state.get("cooldown_until_ms", 0) or 0),
+            )
+            wait_ms = wait_until_ms - now_ms
+            if wait_ms <= 0:
+                state["next_login_at_ms"] = now_ms + DISCORD_LOGIN_SPACING_SECONDS * 1000
+                save_discord_auth_state(state)
+                return
+
+            wait_seconds = max(1, int((wait_ms + 999) / 1000))
+            logger.warning(
+                "[%s] Discordログインを共通制限により%d秒待機します",
+                label,
+                wait_seconds,
+            )
+            await asyncio.sleep(min(wait_seconds, 3600))
+
+
+def get_safe_discord_error_summary(error):
+    http_error = find_http_exception(error)
+    if http_error is not None:
+        details = get_http_diagnostics(http_error)
+        if details["status"] == 429:
+            response_type = "HTML/Cloudflare疑い" if details["is_html"] else "JSON/API rate limit"
+            return f"HTTP 429 ({response_type}, cf_ray={details['cf_ray']})"
+        return f"HTTP {details['status']} ({type(http_error).__name__})"
+    if isinstance(error, discord.GatewayNotFound):
+        return "GatewayNotFound"
+    detail = str(error).strip().replace("\n", " ")
+    return f"{type(error).__name__}: {detail[:180]}" if detail else type(error).__name__
 
 
 def get_required_token(name: str) -> str:
@@ -502,20 +683,27 @@ async def run_supervised(label, factory, token):
     while True:
         client = factory()
         started_at = time.monotonic()
+        permanent_failure = False
+        cooldown_seconds = 0
 
         try:
-            await client.start(token)
-            logger.warning("[%s] クライアントが終了しました。再起動します", label)
-        except discord.LoginFailure as error:
-            logger.error("[%s] トークンが無効なため、プロセスを停止します", label)
-            raise RuntimeError(f"{label} のトークンが無効です") from error
-        except discord.PrivilegedIntentsRequired as error:
-            logger.error("[%s] 特権インテントが無効なため、プロセスを停止します", label)
-            raise RuntimeError(f"{label} の特権インテントが無効です") from error
+            await wait_for_discord_login_slot(label)
+            await client.login(token)
+            mark_discord_login_success()
+            logger.info("[%s] Discordログインに成功しました。Gatewayへ接続します", label)
+            await client.connect(reconnect=False)
+            logger.warning("[%s] クライアントが終了しました。再接続を管理します", label)
+        except discord.LoginFailure:
+            logger.error("[%s] トークンが無効です。自動再試行を停止します", label)
+            logger.info("BOT_STATE|%s|failed", label)
+            permanent_failure = True
+        except discord.PrivilegedIntentsRequired:
+            logger.error("[%s] 必要な特権インテントが無効です。自動再試行を停止します", label)
+            logger.info("BOT_STATE|%s|failed", label)
+            permanent_failure = True
         except Exception as error:
-            detail = str(error).strip()
-            summary = f"{type(error).__name__}: {detail}" if detail else type(error).__name__
-            logger.error("[%s] 異常終了しました (%s)", label, summary)
+            cooldown_seconds = record_discord_rate_limit(label, error)
+            logger.error("[%s] 異常終了しました (%s)", label, get_safe_discord_error_summary(error))
         finally:
             scheduler_task = getattr(client, "scheduler_task", None)
             if scheduler_task is not None and not scheduler_task.done():
@@ -523,15 +711,25 @@ async def run_supervised(label, factory, token):
             if not client.is_closed():
                 await client.close()
 
+        if permanent_failure:
+            await asyncio.Event().wait()
+
         if time.monotonic() - started_at >= STABLE_RUN_SECONDS:
             delay = RETRY_MIN_SECONDS
 
-        logger.info("[%s] %d秒後に再起動します", label, delay)
-        await asyncio.sleep(delay)
-        delay = min(delay * 2, RETRY_MAX_SECONDS)
+        wait_seconds = max(delay, cooldown_seconds)
+        wait_seconds = max(1, int(wait_seconds * random.uniform(0.9, 1.1)))
+        logger.info("[%s] %d秒後に再接続を試みます", label, wait_seconds)
+        await asyncio.sleep(wait_seconds)
+        delay = min(max(delay, RETRY_MIN_SECONDS) * 2, RETRY_MAX_SECONDS)
 
 
 async def main():
+    initial_delay = max(0, int(os.getenv("DISCORD_LOGIN_INITIAL_DELAY_SECONDS", "0")))
+    if initial_delay:
+        logger.info("他のDiscord Botとのログイン集中を避けるため、初回ログインを%d秒遅らせます", initial_delay)
+        await asyncio.sleep(initial_delay)
+
     tokens = {cfg["token_env"]: get_required_token(cfg["token_env"]) for cfg in CONFIG}
     tasks = [
         asyncio.create_task(run_supervised("TOKEN1", build_main_bot, tokens["TOKEN1"])),

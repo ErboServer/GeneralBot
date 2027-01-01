@@ -3,6 +3,7 @@ const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const http = require('node:http');
+const os = require('node:os');
 const { createInterface } = require('node:readline');
 const { createHealthServer } = require('./health-server');
 
@@ -11,6 +12,10 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), override: false }
 const ROOT = __dirname;
 const AI_DIR = path.join(ROOT, 'NatsukiAI');
 const PYTHON_PACKAGES_DIR = path.join(ROOT, 'python-packages');
+const DISCORD_AUTH_STATE_FILE = process.env.DISCORD_AUTH_STATE_FILE || path.join(os.tmpdir(), 'natsuki-discord-auth-state.json');
+const DISCORD_LOGIN_SPACING_MS = 60000;
+const DISCORD_CLOUDFLARE_COOLDOWN_MS = 15 * 60 * 1000;
+const DISCORD_MAX_CLOUDFLARE_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const PYTHON = process.platform === 'win32'
   ? (process.env.PYTHON_EXECUTABLE || path.join(ROOT, '.venv', 'Scripts', 'python.exe'))
   : (process.env.PYTHON_EXECUTABLE || detectPythonExecutable());
@@ -41,7 +46,9 @@ const MANAGED_ENV_KEYS = new Set([
   'CHANNEL_ID',
   'MESSAGE_ID',
   'PORT',
-  'DATA_DIR'
+  'DATA_DIR',
+  'DISCORD_AUTH_STATE_FILE',
+  'DISCORD_LOGIN_INITIAL_DELAY_SECONDS'
 ]);
 
 const children = new Map();
@@ -59,9 +66,176 @@ const healthState = {
   startedAt: Date.now()
 };
 const generalReadyBots = new Set();
+const generalFailedBots = new Set();
+let discordLoginQueue = Promise.resolve();
 
 function log(message) {
   console.log(`[Manager] ${message}`);
+}
+
+function sleep(milliseconds) {
+  return new Promise(resolve => setTimeout(resolve, Math.max(0, milliseconds)));
+}
+
+function readDiscordAuthState() {
+  try {
+    const state = JSON.parse(fs.readFileSync(DISCORD_AUTH_STATE_FILE, 'utf8'));
+    if (state && typeof state === 'object' && !Array.isArray(state)) return state;
+  } catch {}
+  return {
+    next_login_at_ms: 0,
+    cooldown_until_ms: 0,
+    cloudflare_strikes: 0
+  };
+}
+
+function writeDiscordAuthState(state) {
+  const directory = path.dirname(DISCORD_AUTH_STATE_FILE);
+  fs.mkdirSync(directory, { recursive: true });
+  const temporaryPath = `${DISCORD_AUTH_STATE_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(temporaryPath, JSON.stringify(state));
+  fs.renameSync(temporaryPath, DISCORD_AUTH_STATE_FILE);
+}
+
+function findDiscordHttpStatus(error) {
+  const seen = new Set();
+  let current = error;
+  while (current && !seen.has(current)) {
+    seen.add(current);
+    const candidates = [
+      current.status,
+      current.statusCode,
+      current.response?.status,
+      current.rawError?.status
+    ];
+    for (const candidate of candidates) {
+      const status = Number(candidate);
+      if (Number.isInteger(status) && status >= 400 && status <= 599) return status;
+    }
+    const message = String(current.message || '');
+    const match = message.match(/(?:HTTP\\s*)?(429|5\\d\\d)\\b/);
+    if (match) return Number(match[1]);
+    current = current.cause || current.original || null;
+  }
+  return 0;
+}
+
+function getDiscordErrorSummary(error) {
+  const status = findDiscordHttpStatus(error);
+  if (status === 429) {
+    const response = error?.response;
+    const headers = response?.headers || {};
+    const cfRay = headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown';
+    const contentType = headers.get?.('content-type') || headers['content-type'] || 'unknown';
+    const message = String(error?.message || '');
+    const html = /<!doctype\\s+html|<html\\b|cloudflare/i.test(message);
+    return `HTTP 429 (${html ? 'HTML/Cloudflare疑い' : 'rate limit'}, content-type=${contentType}, cf-ray=${cfRay})`;
+  }
+  if (status) return `HTTP ${status} (${error?.name || 'Discord error'})`;
+  const message = String(error?.message || error || '').replace(/\\s+/g, ' ').slice(0, 180);
+  return message || 'unknown error';
+}
+
+async function runWithDiscordLoginGate(label, action) {
+  const previous = discordLoginQueue;
+  let release;
+  discordLoginQueue = new Promise(resolve => {
+    release = resolve;
+  });
+  await previous;
+
+  try {
+    while (!shuttingDown) {
+      const state = readDiscordAuthState();
+      const now = Date.now();
+      const waitUntil = Math.max(
+        Number(state.next_login_at_ms) || 0,
+        Number(state.cooldown_until_ms) || 0
+      );
+      const waitMilliseconds = waitUntil - now;
+      if (waitMilliseconds <= 0) break;
+      log(`${label}: Discordログインを共通制限により${Math.ceil(waitMilliseconds / 1000)}秒待機します。`);
+      await sleep(Math.min(waitMilliseconds, DISCORD_MAX_CLOUDFLARE_COOLDOWN_MS));
+    }
+
+    if (shuttingDown) throw new Error('Service is shutting down.');
+
+    const state = readDiscordAuthState();
+    state.next_login_at_ms = Date.now() + DISCORD_LOGIN_SPACING_MS;
+    writeDiscordAuthState(state);
+
+    try {
+      const result = await action();
+      const latest = readDiscordAuthState();
+      latest.cloudflare_strikes = 0;
+      if ((Number(latest.cooldown_until_ms) || 0) <= Date.now()) latest.cooldown_until_ms = 0;
+      writeDiscordAuthState(latest);
+      return result;
+    } catch (error) {
+      if (findDiscordHttpStatus(error) === 429) {
+        const message = String(error?.message || '');
+        const response = error?.response;
+        const headers = response?.headers || {};
+        const contentType = String(headers.get?.('content-type') || headers['content-type'] || '');
+        const server = String(headers.get?.('server') || headers.server || '');
+        const cfRay = String(headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown');
+        const html = /<!doctype\\s+html|<html\\b|cloudflare/i.test(message)
+          || /html/i.test(contentType)
+          || /cloudflare/i.test(server)
+          || cfRay !== 'unknown';
+        const latest = readDiscordAuthState();
+        const strikes = Number(latest.cloudflare_strikes) || 0;
+        const cooldown = html
+          ? Math.min(DISCORD_CLOUDFLARE_COOLDOWN_MS * (2 ** Math.min(strikes, 8)), DISCORD_MAX_CLOUDFLARE_COOLDOWN_MS)
+          : DISCORD_CLOUDFLARE_COOLDOWN_MS;
+        if (html) latest.cloudflare_strikes = strikes + 1;
+        latest.cooldown_until_ms = Math.max(Number(latest.cooldown_until_ms) || 0, Date.now() + cooldown);
+        latest.next_login_at_ms = Math.max(Number(latest.next_login_at_ms) || 0, latest.cooldown_until_ms);
+        writeDiscordAuthState(latest);
+        log(`${label}: Discord HTTP 429を検出しました。応答詳細を記録し、全Botのログインを${Math.ceil(cooldown / 1000)}秒停止します (content-type=${contentType || 'unknown'}, server=${server || 'unknown'}, cf-ray=${cfRay})。`);
+      }
+      throw error;
+    }
+  } finally {
+    release();
+  }
+}
+
+function startManagedDiscordRuntime(label, healthKey, startRuntime, setRuntime) {
+  const task = (async () => {
+    let delay = 60000;
+    while (!shuttingDown) {
+      try {
+        const runtime = await runWithDiscordLoginGate(label, startRuntime);
+        if (shuttingDown) {
+          runtime?.stop?.('shutdown');
+          return;
+        }
+        setRuntime(runtime);
+        watchDiscordReady(runtime.client, healthKey);
+        log(`${label} の起動処理が完了しました。Gateway接続を監視します。`);
+        return;
+      } catch (error) {
+        if (shuttingDown) return;
+        healthState[healthKey] = 'reconnecting';
+        updateReadiness();
+        const state = readDiscordAuthState();
+        const cooldownRemaining = Math.max(0, (Number(state.cooldown_until_ms) || 0) - Date.now());
+        const waitMilliseconds = Math.max(delay, cooldownRemaining);
+        log(`${label} のログインに失敗しました (${getDiscordErrorSummary(error)})。${Math.ceil(waitMilliseconds / 1000)}秒後に再試行します。`);
+        await sleep(waitMilliseconds);
+        delay = Math.min(delay * 2, 30 * 60 * 1000);
+      }
+    }
+  })();
+
+  task.catch(error => {
+    log(`${label} の監視タスクでエラーが発生しました: ${getDiscordErrorSummary(error)}`);
+    healthState[healthKey] = 'reconnecting';
+    updateReadiness();
+  });
+
+  return task;
 }
 
 function updateReadiness() {
@@ -272,6 +446,8 @@ function createGeneralEnv() {
   for (const key of ['TOKEN1', 'TOKEN2', 'TOKEN3']) {
     if (process.env[key] !== undefined) env[key] = process.env[key];
   }
+  env.DISCORD_AUTH_STATE_FILE = DISCORD_AUTH_STATE_FILE;
+  env.DISCORD_LOGIN_INITIAL_DELAY_SECONDS = '180';
   if (process.platform !== 'win32') {
     env.PYTHONPATH = [PYTHON_PACKAGES_DIR, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter);
   }
@@ -289,11 +465,20 @@ function launchGeneral() {
   children.set('NatsukiGeneral (TOKEN1-3)', child);
   healthState.general = 'connecting';
   forwardOutput('NatsukiGeneral (TOKEN1-3)', child.stdout, line => {
-    const match = line.match(/\|\sINFO\s\|\sstatus\s\|\sBOT_STATE\|(TOKEN[123])\|(ready|disconnected)$/);
+    const match = line.match(/\|\sINFO\s\|\sstatus\s\|\sBOT_STATE\|(TOKEN[123])\|(ready|disconnected|failed)$/);
     if (match) {
-      if (match[2] === 'ready') generalReadyBots.add(match[1]);
-      else generalReadyBots.delete(match[1]);
-      healthState.general = generalReadyBots.size === 3 ? 'connected' : 'reconnecting';
+      if (match[2] === 'ready') {
+        generalReadyBots.add(match[1]);
+        generalFailedBots.delete(match[1]);
+      } else {
+        generalReadyBots.delete(match[1]);
+        if (match[2] === 'failed') generalFailedBots.add(match[1]);
+      }
+      healthState.general = generalReadyBots.size === 3
+        ? 'connected'
+        : generalFailedBots.size > 0
+          ? 'failed'
+          : 'reconnecting';
       updateReadiness();
     }
     log(line);
@@ -398,23 +583,31 @@ async function bootstrapAndLaunch() {
     if (shuttingDown) return;
 
     healthState.phase = 'starting-bots';
-    launchGeneral();
-    if (shuttingDown) return;
 
     const { startServerStatus } = require('./NatsukiServerStatus/serverstatus.js');
-    statusRuntime = await startServerStatus({
-      token: process.env.STATUS_DISCORD_TOKEN,
-      channelId: process.env.CHANNEL_ID,
-      messageId: process.env.MESSAGE_ID
-    });
-    watchDiscordReady(statusRuntime.client, 'status');
-
     const { startAiBot } = require('./NatsukiAI/index.js');
-    aiRuntime = await startAiBot();
-    watchDiscordReady(aiRuntime.client, 'ai');
 
+    startManagedDiscordRuntime(
+      'NatsukiServerStatus',
+      'status',
+      () => startServerStatus({
+        token: process.env.STATUS_DISCORD_TOKEN,
+        channelId: process.env.CHANNEL_ID,
+        messageId: process.env.MESSAGE_ID
+      }),
+      runtime => { statusRuntime = runtime; }
+    );
+
+    startManagedDiscordRuntime(
+      'NatsukiAI',
+      'ai',
+      () => startAiBot(),
+      runtime => { aiRuntime = runtime; }
+    );
+
+    launchGeneral();
     updateReadiness();
-    log('5つのBOTの起動処理が完了しました。Gateway接続を確認しています。');
+    log('5つのBOTの起動処理を開始しました。Discordログインは共通キューで順番に実行します。');
     log('HTTPヘルスチェック: /healthz');
     log('HTTP準備状態: /readyz');
   } catch (error) {

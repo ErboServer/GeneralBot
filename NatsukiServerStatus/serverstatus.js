@@ -245,7 +245,17 @@ async function startServerStatus(options = {}) {
     await client.login(token);
   } catch (error) {
     client.destroy();
-    console.error("[NatsukiServerStatus] Discord login failed:", error instanceof Error ? error.message : error);
+    const status = Number(error?.status || error?.response?.status || 0);
+    if (status === 429) {
+      const headers = error?.response?.headers || {};
+      const contentType = headers.get?.("content-type") || headers["content-type"] || "unknown";
+      const server = headers.get?.("server") || headers.server || "unknown";
+      const cfRay = headers.get?.("cf-ray") || headers["cf-ray"] || "unknown";
+      const html = /<!doctype\s+html|<html\b|cloudflare/i.test(String(error?.message || ""));
+      console.error("[NatsukiServerStatus] Discord login failed:", `HTTP 429 (${html ? "HTML/Cloudflare疑い" : "rate limit"}); content-type=${contentType}; server=${server}; cf-ray=${cfRay}`);
+    } else {
+      console.error("[NatsukiServerStatus] Discord login failed:", error instanceof Error ? error.message : String(error));
+    }
     throw error;
   }
 
