@@ -180,7 +180,7 @@ async function runWithDiscordLoginGate(label, action) {
         const contentType = String(headers.get?.('content-type') || headers['content-type'] || '');
         const server = String(headers.get?.('server') || headers.server || '');
         const cfRay = String(headers.get?.('cf-ray') || headers['cf-ray'] || 'unknown');
-        const html = /<!doctype\\s+html|<html\\b/i.test(message)
+        const html = /<!doctype\s+html|<html\b/i.test(message)
           || (/html/i.test(contentType) && /cloudflare/i.test(server));
         const latest = readDiscordAuthState();
         const strikes = Number(latest.cloudflare_strikes) || 0;
